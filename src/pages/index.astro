@@ -27,8 +27,10 @@ const firstName = Array.from(profile.displayName.first);
 const lastName = Array.from(profile.displayName.last + '.');
 const pageTitle = `${profile.name} · Espacio personal`;
 const description = 'Soy Ariel Baldeón, estudiante de Ingeniería de Software. Aquí comparto MiDia, mis proyectos de software y lo que disfruto fuera del código.';
-const socialImage = new URL('og-ariel.jpg', canonicalUrl).href;
-const socialImageAlt = 'Ariel Baldeón, monograma AB y la frase Per aspera, ad astra en tonos carbón y crema.';
+const socialTitle = 'Ariel Baldeón · Portafolio';
+const socialDescription = 'MiDia y otros proyectos de software que estoy construyendo.';
+const socialImage = new URL('og-portafolio-v2.jpg', canonicalUrl).href;
+const socialImageAlt = 'Retrato de Ariel Baldeón y la frase Per aspera, ad astra, sobre un fondo carbón y crema.';
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -59,8 +61,8 @@ if (profile.spotifyPlaylistUrl) {
     <meta name="author" content={profile.fullName} />
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="es_EC" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:type" content="image/jpeg" />
@@ -70,8 +72,8 @@ if (profile.spotifyPlaylistUrl) {
     <meta property="profile:first_name" content={profile.displayName.first} />
     <meta property="profile:last_name" content={profile.displayName.last} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
     <link rel="canonical" href={canonicalUrl} />
