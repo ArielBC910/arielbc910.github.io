@@ -1,0 +1,26 @@
+---
+import { ArrowUpRight, GraduationCap, Orbit, Sparkles, Smartphone } from '@lucide/astro';
+
+const stops = [
+  { label: 'MiDia', detail: 'Lo que construyo', href: '#proyectos', icon: Smartphone },
+  { label: 'Formación', detail: 'Lo que aprendo', href: '#formacion', icon: GraduationCap },
+  { label: 'Fuera del código', detail: 'Lo que disfruto', href: '#intereses', icon: Sparkles },
+];
+---
+<section class="card orbit-map" aria-labelledby="orbit-title">
+  <div class="orbit-map-visual" aria-hidden="true">
+    <span class="map-ring"></span><span class="map-ring"></span><span class="map-ring"></span>
+    <span class="map-light"></span><span class="map-light"></span><span class="map-light"></span>
+    <span class="map-core">✦</span>
+  </div>
+  <h2 class="card-heading" id="orbit-title"><span class="heading-icon"><Orbit size={19} aria-hidden="true" /></span>Mi órbita</h2>
+  <ul class="orbit-stops">
+    {stops.map(({ label, detail, href, icon: Icon }) => (
+      <li><a href={href}>
+        <Icon class="stop-icon" size={18} aria-hidden="true" />
+        <span><strong>{label}</strong><small>{detail}</small></span>
+        <ArrowUpRight class="stop-arrow" size={15} aria-hidden="true" />
+      </a></li>
+    ))}
+  </ul>
+</section>

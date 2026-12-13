@@ -3,9 +3,10 @@ import '@fontsource-variable/dm-sans/wght.css';
 import '@fontsource-variable/space-grotesk/wght.css';
 import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import '../styles/site.css';
+import '../styles/motion.css';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ArrowDown, ArrowDownToLine, ArrowUpRight, Copy, GraduationCap, Mail, MapPin, Moon, Share2, Sparkles, Sun, UserRound } from '@lucide/astro';
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Copy, GraduationCap, Mail, MapPin, Moon, Share2, Sparkles, Sun, UserRound } from '@lucide/astro';
 import BrandIcon from '../components/BrandIcon.astro';
 import CardHeading from '../components/CardHeading.astro';
 import CopyButton from '../components/CopyButton.astro';
@@ -13,6 +14,7 @@ import Projects from '../components/Projects.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import TechnologyStack from '../components/TechnologyStack.astro';
 import ShareDialog from '../components/ShareDialog.astro';
+import OrbitMap from '../components/OrbitMap.astro';
 import { education, experiences, interests, profile, socials } from '../content';
 import { publicAddress } from '../public-address';
 
@@ -81,6 +83,7 @@ if (profile.spotifyPlaylistUrl) {
     </script>
   </head>
   <body>
+    <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#inicio">Saltar al contenido</a>
     <header class="site-header">
       <div class="header-inner">
@@ -118,11 +121,14 @@ if (profile.spotifyPlaylistUrl) {
         </div>
         <div class="hero-content">
           <p class="eyebrow"><span></span> Mi espacio personal</p>
-          <h1 id="nombre">{profile.displayName.first}<br /><em>{profile.displayName.last}<span aria-hidden="true">.</span></em></h1>
+          <h1 id="nombre"><span class="hero-line">{profile.displayName.first}</span> <em class="hero-line">{profile.displayName.last}<span aria-hidden="true">.</span></em></h1>
           <p class="hero-role">{profile.role}</p>
-          <button class="motto" type="button" aria-pressed="false" data-motto>
-            <Sparkles size={16} aria-hidden="true" /><span lang="la">{profile.motto}</span><span class="sr-only"> Mostrar constelación</span>
-          </button>
+          <div class="hero-actions">
+            <a class="hero-project-link" href="#proyectos">Ver proyectos <ArrowRight size={17} aria-hidden="true" /></a>
+            <button class="motto" type="button" aria-pressed="false" data-motto>
+              <Sparkles size={16} aria-hidden="true" /><span lang="la">{profile.motto}</span><span class="sr-only"> Mostrar constelación</span>
+            </button>
+          </div>
         </div>
         <a class="hero-jump icon-link" href="#sobre-mi" aria-label="Ir a Sobre mí"><ArrowDown size={19} aria-hidden="true" /></a>
       </section>
@@ -159,7 +165,7 @@ if (profile.spotifyPlaylistUrl) {
 
       <Projects />
 
-      <section class="card education" aria-labelledby="education-title">
+      <section class="card education" id="formacion" aria-labelledby="education-title">
         <CardHeading id="education-title" title={experiences.length ? 'Formación y experiencias' : 'Formación'}><GraduationCap size={20} aria-hidden="true" /></CardHeading>
         <ul class="timeline">
           {education.map(item => <li><strong>{item.title}</strong><span>{item.organization}</span>{item.status && <small>{item.status}</small>}</li>)}
@@ -172,7 +178,7 @@ if (profile.spotifyPlaylistUrl) {
         </ul>
       </section>
 
-      <section class="card interests" aria-labelledby="interests-title">
+      <section class="card interests" id="intereses" aria-labelledby="interests-title">
         <CardHeading id="interests-title" title="Fuera del código"><Sparkles size={19} aria-hidden="true" /></CardHeading>
         <ul class="tags interest-tags">
           {interests.map(({ label, icon: Icon, mascot }) => (
@@ -204,6 +210,7 @@ if (profile.spotifyPlaylistUrl) {
 
       <GitHubActivity />
       <TechnologyStack />
+      <OrbitMap />
 
       <section class="card contact" id="contacto" aria-labelledby="contact-title">
         <CardHeading id="contact-title" title={cvPath ? 'Contacto y CV' : 'Contacto'}><Mail size={19} aria-hidden="true" /></CardHeading>
@@ -225,6 +232,8 @@ if (profile.spotifyPlaylistUrl) {
     <ShareDialog />
     <p class="copy-status" role="status" aria-live="polite"></p>
     <script>
+      import '../scripts/motion';
+
       const root = document.documentElement;
       const systemTheme = matchMedia('(prefers-color-scheme: light)');
       const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
