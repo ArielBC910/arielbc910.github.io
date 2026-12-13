@@ -1,6 +1,8 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-const cards = document.querySelectorAll<HTMLElement>('.portfolio-flow > .card:not(.hero, .profile)');
+const revealTargets = document.querySelectorAll<HTMLElement>(
+  '.portfolio-flow > .card:not(.hero, .profile, .projects), .project-list > .project-item:not(.featured)',
+);
 
 if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
   const seen = new WeakSet<Element>();
@@ -22,7 +24,7 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
     }
   }, { threshold: .12 });
 
-  cards.forEach(card => observer.observe(card));
+  revealTargets.forEach(target => observer.observe(target));
 }
 
 document.querySelectorAll<HTMLElement>('.hero, .orbit-map').forEach(card => {

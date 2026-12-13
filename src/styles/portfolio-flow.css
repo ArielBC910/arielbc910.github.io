@@ -32,12 +32,6 @@
 .portfolio-flow .about p { max-width: 66ch; }
 .portfolio-flow .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 225px); gap: clamp(20px, 5vw, 60px); align-items: center; }
 .about-portrait { overflow: hidden; border-radius: 14px; border: 1px solid var(--border); }
-.portfolio-flow .project-item { min-height: 280px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.portfolio-flow .project-media, .portfolio-flow .project-art { border-radius: 14px; }
-.portfolio-flow .project-screenshot { max-width: 150px; }
-.portfolio-flow .project-info { padding: clamp(14px, 3vw, 34px); }
-.portfolio-flow .project-info h3 { font-size: clamp(1.25rem, 2.5vw, 2rem); }
-.portfolio-flow .project-info p { max-width: 60ch; }
 .portfolio-flow .timeline, .portfolio-flow .interest-tags, .portfolio-flow .activity-header, .portfolio-flow .activity-stats, .portfolio-flow .github-calendar, .portfolio-flow .language-distribution, .portfolio-flow .recent-activity { max-width: 680px; }
 .portfolio-flow .spotify > :is(.music-art, iframe) { max-width: 480px; }
 .portfolio-flow .orbit-map { min-height: 216px; background: radial-gradient(ellipse at 89% 67%, var(--art), transparent 58%); }
@@ -54,8 +48,6 @@
   .portfolio-flow .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-flow .about { grid-template-columns: 1fr; }
   .about-portrait { width: min(56%, 205px); }
-  .portfolio-flow .project-item { grid-template-columns: 1fr; grid-template-rows: 145px auto; min-height: 0; }
-  .portfolio-flow .project-screenshot { max-width: 112px; }
   .header-inner nav { gap: 1px; }
   .header-inner nav a { padding-inline: 4px; font-size: .79rem; }
 }

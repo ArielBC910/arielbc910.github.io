@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowRight, ArrowUpRight, Folder } from '@lucide/astro';
+import { ArrowUpRight, Folder } from '@lucide/astro';
 import { allProjects, featuredProjects } from '../github';
 import CardHeading from './CardHeading.astro';
 import ProjectCard from './ProjectCard.astro';
@@ -10,79 +10,20 @@ const groups = [
 ].filter(group => group.projects.length);
 ---
 <section class="card projects" id="proyectos" aria-labelledby="project-title">
-  <div class="project-heading-row">
-    <CardHeading id="project-title" title="Proyectos"><Folder size={19} aria-hidden="true" /></CardHeading>
-    {featuredProjects.length > 1 && <div class="carousel-controls" data-carousel-controls hidden>
-      <button type="button" class="icon-link" aria-label="Proyecto anterior" aria-controls="project-track" aria-disabled="true"><ArrowLeft size={17} aria-hidden="true" /></button>
-      <span data-carousel-count aria-live="polite">1 / {featuredProjects.length}</span>
-      <button type="button" class="icon-link" aria-label="Proyecto siguiente" aria-controls="project-track" aria-disabled="false"><ArrowRight size={17} aria-hidden="true" /></button>
-    </div>}
+  <CardHeading id="project-title" title="Proyectos"><Folder size={19} aria-hidden="true" /></CardHeading>
+  <div class="project-list">
+    {featuredProjects.map(project => <ProjectCard project={project} featured={project.key.endsWith('/midia')} />)}
   </div>
-  <div class="carousel-track" id="project-track" tabindex="0" role="region" aria-label="Carrusel de proyectos">
-    {featuredProjects.map((project, index) => <ProjectCard project={project} featured={index === 0} />)}
-  </div>
-  <div class="project-footer">
-    {groups.length > 0 && <details class="repository-list">
-      <summary>Explorar repositorios <span>{allProjects.length}</span></summary>
-      {groups.map(group => <div class="repo-group">
-        <h3>{group.label}</h3>
-        <ul>
-          {group.projects.map(project => <li>
-            <a href={project.repositoryUrl}>{project.name} <ArrowUpRight size={14} aria-hidden="true" /></a>
-            {project.participation && <a class="repo-evidence" href={project.participation.url}>Ver aporte <span class="sr-only">en {project.name}</span></a>}
-          </li>)}
-        </ul>
-      </div>)}
-    </details>}
-    {featuredProjects.length > 1 && <div class="carousel-progress" data-carousel-progress aria-hidden="true" hidden>
-      {featuredProjects.map((_, index) => <span class:list={{ current: index === 0 }}></span>)}
-    </div>}
-  </div>
+  {groups.length > 0 && <details class="repository-list">
+    <summary>Explorar repositorios <span>{allProjects.length}</span></summary>
+    {groups.map(group => <div class="repo-group">
+      <h3>{group.label}</h3>
+      <ul>
+        {group.projects.map(project => <li>
+          <a href={project.repositoryUrl}>{project.name} <ArrowUpRight size={14} aria-hidden="true" /></a>
+          {project.participation && <a class="repo-evidence" href={project.participation.url}>Ver aporte <span class="sr-only">en {project.name}</span></a>}
+        </li>)}
+      </ul>
+    </div>)}
+  </details>}
 </section>
-<script>
-  const track = document.querySelector<HTMLElement>('.carousel-track');
-  const controls = document.querySelector<HTMLElement>('[data-carousel-controls]');
-  const count = controls?.querySelector<HTMLElement>('[data-carousel-count]');
-  const progress = document.querySelector<HTMLElement>('[data-carousel-progress]');
-  const [previous, next] = controls?.querySelectorAll('button') ?? [];
-
-  if (track && controls && count && previous && next) {
-    const cards = Array.from(track.querySelectorAll<HTMLElement>('.project-item'));
-    const indicators = progress?.querySelectorAll('span');
-    let limit = 0;
-    let positions: number[] = [];
-    const active = (offset: number) => positions.reduce((nearest, position, index) =>
-      Math.abs(position - offset) < Math.abs(positions[nearest] - offset) ? index : nearest, 0);
-    const update = () => {
-      const offset = track.scrollLeft;
-      const selected = active(offset);
-      const label = `${selected + 1} / ${cards.length}`;
-      if (count.textContent !== label) count.textContent = label;
-      indicators?.forEach((indicator, index) => indicator.classList.toggle('current', index === selected));
-      previous.setAttribute('aria-disabled', String(offset < 1));
-      next.setAttribute('aria-disabled', String(offset >= limit - 1));
-    };
-    const go = (index: number) => {
-      track.scrollTo({ left: positions[Math.max(0, Math.min(index, positions.length - 1))] });
-    };
-    previous.addEventListener('click', () => go(active(track.scrollLeft) - 1));
-    next.addEventListener('click', () => go(active(track.scrollLeft) + 1));
-    track.addEventListener('scroll', update, { passive: true });
-    track.addEventListener('keydown', event => {
-      if (event.target !== track) return;
-      const selected = active(track.scrollLeft);
-      const targets: Record<string, number> = { ArrowLeft: selected - 1, ArrowRight: selected + 1, Home: 0, End: cards.length - 1 };
-      if (!Object.hasOwn(targets, event.key)) return;
-      event.preventDefault();
-      go(targets[event.key]);
-    });
-    new ResizeObserver(() => {
-      limit = track.scrollWidth - track.clientWidth;
-      const start = cards[0].offsetLeft;
-      positions = cards.map(card => Math.min(card.offsetLeft - start, limit));
-      update();
-      controls.hidden = false;
-      if (progress) progress.hidden = false;
-    }).observe(track);
-  }
-</script>
