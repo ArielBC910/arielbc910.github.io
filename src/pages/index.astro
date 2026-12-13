@@ -16,6 +16,7 @@ import GitHubActivity from '../components/GitHubActivity.astro';
 import TechnologyStack from '../components/TechnologyStack.astro';
 import ShareDialog from '../components/ShareDialog.astro';
 import OrbitMap from '../components/OrbitMap.astro';
+import SpaceFinale from '../components/SpaceFinale.astro';
 import { education, experiences, interests, profile, socials } from '../content';
 import { publicAddress } from '../public-address';
 
@@ -243,6 +244,7 @@ if (profile.spotifyPlaylistUrl) {
       </section>
     </main>
 
+    <SpaceFinale />
     <footer class="footer wrapper"><span>{profile.name}</span><span><Sparkles size={14} aria-hidden="true" /><span lang="la">{profile.motto}</span></span></footer>
     <ShareDialog />
     <p class="copy-status" role="status" aria-live="polite"></p>

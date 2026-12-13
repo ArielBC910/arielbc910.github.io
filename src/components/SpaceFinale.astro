@@ -1,0 +1,55 @@
+---
+import { Play, Sparkles } from '@lucide/astro';
+import '../styles/space-finale.css';
+
+const stars = Array.from({ length: 58 }, (_, index) => ({
+  x: ((index * 67 + index * index * 13) % 997) / 10,
+  y: ((index * 131 + index * index * 31) % 941) / 10,
+  size: index % 9 === 0 ? 3 : index % 3 === 0 ? 2 : 1,
+  delay: (index % 11) * 160,
+}));
+---
+<section class="space-finale wrapper" id="espacio" aria-labelledby="space-title">
+  <div class="cosmos-sky" aria-hidden="true">
+    <div class="cosmos-stars">
+      {stars.map(star => <i style={`--x:${star.x}%;--y:${star.y}%;--size:${star.size}px;--wait:${star.delay}ms`}></i>)}
+    </div>
+    <span class="cosmos-moon"></span>
+    <span class="cosmos-ring ring-back"></span>
+    <span class="cosmos-planet"></span>
+    <span class="cosmos-ring ring-front"></span>
+    <span class="cosmos-comet"></span>
+    <span class="cosmos-comet second"></span>
+    <span class="cosmos-ship"><i></i></span>
+  </div>
+  <div class="cosmos-content">
+    <p><Sparkles size={16} aria-hidden="true" /> El viaje continúa</p>
+    <h2 id="space-title" lang="la">Per aspera,<br /><em>ad astra.</em></h2>
+    <button class="cosmos-replay" type="button" hidden><Play size={15} aria-hidden="true" /> Repetir vuelo</button>
+  </div>
+</section>
+<script>
+  const scene = document.querySelector<HTMLElement>('.space-finale');
+  const replay = scene?.querySelector<HTMLButtonElement>('.cosmos-replay');
+  if (scene && replay) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    function fly() {
+      if (reduce.matches) return;
+      scene!.classList.remove('is-flying');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!reduce.matches) scene!.classList.add('is-flying');
+      }));
+    }
+    replay.hidden = false;
+    replay.addEventListener('click', fly);
+    reduce.addEventListener('change', () => { if (reduce.matches) scene.classList.remove('is-flying'); });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        fly();
+      }, { threshold: .24 });
+      observer.observe(scene);
+    }
+  }
+</script>

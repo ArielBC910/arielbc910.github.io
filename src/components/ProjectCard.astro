@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, Maximize2 } from '@lucide/astro';
 import { projectTypes, type Project } from '../github';
 import BrandIcon from './BrandIcon.astro';
 
@@ -8,18 +8,20 @@ const { project, featured = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const monogram = project.name.split(/[\s_-]+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
 const assetUrl = (path: string) => `${base}/${path.replace(/^\//, '')}`;
+const images = project.image ? [project.image, ...(project.image.secondary ? [project.image.secondary] : [])] : [];
+const phoneGallery = featured && images.length > 1;
 ---
-<article class:list={['project-item', { featured }]}>
-  {project.image?.secondary ? (
-    <div class="project-media project-gallery">
-      {[project.image, project.image.secondary].map(image => (
-        <a href={assetUrl(image.path)} class="project-screenshot" target="_blank" rel="noopener" aria-label={`Ampliar captura. ${image.alt}`}>
-          <img src={assetUrl(image.thumbnail ?? image.path)} alt={image.alt} width="390" height="844" loading="lazy" decoding="async" />
+<article class:list={['project-item', { featured }]} data-project-gallery={project.name}>
+  {images.length > 0 ? (
+    <div class:list={['project-media', { 'project-gallery': phoneGallery }]}>
+      {images.map((image, index) => (
+        <a href={assetUrl(image.path)} class:list={[phoneGallery ? 'project-screenshot' : 'project-cover', { 'project-cover-secondary': !phoneGallery && index > 0 }]} target="_blank" rel="noopener" aria-label={`Ampliar imagen. ${image.alt}`} data-view-image data-image-label={image.label ?? 'Vista del proyecto'}>
+          <img src={assetUrl(image.thumbnail ?? image.path)} alt={image.alt} width={phoneGallery ? 390 : undefined} height={phoneGallery ? 844 : undefined} loading="lazy" decoding="async" />
+          <span class="project-enlarge" aria-hidden="true"><Maximize2 size={16} /></span>
         </a>
       ))}
+      {project.logo && <img class="project-brand" src={assetUrl(project.logo.path)} alt={project.logo.alt} width="88" height="88" loading="lazy" decoding="async" />}
     </div>
-  ) : project.image ? (
-    <div class="project-media"><img class="project-image" src={assetUrl(project.image.path)} alt={project.image.alt} loading="lazy" decoding="async" /></div>
   ) : (
     <div class="project-art" aria-hidden="true">
       <span class="project-orbit project-orbit-one"></span>

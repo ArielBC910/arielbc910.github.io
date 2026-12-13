@@ -3,6 +3,7 @@ import { ArrowUpRight, Folder } from '@lucide/astro';
 import { allProjects, featuredProjects } from '../github';
 import CardHeading from './CardHeading.astro';
 import ProjectCard from './ProjectCard.astro';
+import PhotoViewer from './PhotoViewer.astro';
 
 const groups = [
   { label: 'Repositorios propios', projects: allProjects.filter(project => project.ownership === 'own') },
@@ -26,4 +27,5 @@ const groups = [
       </ul>
     </div>)}
   </details>}
+  <PhotoViewer />
 </section>

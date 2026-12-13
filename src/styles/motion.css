@@ -66,8 +66,6 @@
 }
 .hero[data-lit]::after, .orbit-map[data-lit]::after { opacity: 1; }
 
-.project-media .project-image { transition: transform 650ms var(--ease); }
-.project-item:hover .project-image { transform: scale(1.045); }
 .social-link { transition: translate 260ms var(--ease), background-color 220ms var(--ease), border-color 220ms var(--ease); }
 .social-link:hover, .social-link:focus-visible { translate: 0 -2px; }
 
@@ -146,7 +144,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-item:hover .project-image, .hero-project-link:is(:hover,:focus-visible) svg,
+  .hero-project-link:is(:hover,:focus-visible) svg,
   .orbit-stops a:is(:hover,:focus-visible) .stop-arrow { transform: none; }
   .orbit-stops a:is(:hover,:focus-visible), .social-link:is(:hover,:focus-visible) { translate: none; }
   .orbit-map:has(.orbit-stops a:is(:hover,:focus-visible)) .map-core { scale: 1; }

@@ -3,7 +3,7 @@ import cachedData from './data/github.json';
 
 type ProjectType = 'personal' | 'academic' | 'collaborative';
 type Evidence = { label: string; url: string };
-type ProjectImage = { path: string; alt: string; thumbnail?: string };
+type ProjectImage = { path: string; alt: string; thumbnail?: string; label?: string };
 type ProjectOptions = {
   name?: string;
   description?: string;
@@ -11,6 +11,7 @@ type ProjectOptions = {
   technologies?: string[];
   participation?: Evidence;
   image?: ProjectImage & { secondary?: ProjectImage };
+  logo?: { path: string; alt: string };
   deployment?: string;
 };
 

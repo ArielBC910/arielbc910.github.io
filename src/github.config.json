@@ -17,10 +17,12 @@
       "image": {
         "path": "proyectos/midia-hoy.webp",
         "thumbnail": "proyectos/midia-hoy-mini.webp",
+        "label": "Hoy",
         "alt": "Vista Hoy de MiDia con tareas y el plan del día de demostración",
         "secondary": {
           "path": "proyectos/midia-presupuestos.webp",
           "thumbnail": "proyectos/midia-presupuestos-mini.webp",
+          "label": "Presupuestos",
           "alt": "Vista Presupuestos de MiDia con datos de demostración"
         }
       }
@@ -31,30 +33,50 @@
       "description": "Aplicación web de estudio con temporizador Pomodoro, historial y sesiones compartidas.",
       "technologies": ["Java", "Jakarta Servlet", "JSP", "Hibernate", "H2"],
       "participation": { "label": "Admisión a salas de estudio y verificación del flujo web", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/pull/41" },
-      "image": { "path": "proyectos/pomora.webp", "alt": "Pantalla del temporizador de Pomora" }
+      "logo": { "path": "proyectos/pomora-logo.webp", "alt": "Logo original de Pomora" },
+      "image": {
+        "path": "proyectos/pomora-inicio.webp", "alt": "Vista principal del Pomodoro individual de Pomora", "label": "Inicio",
+        "secondary": { "path": "proyectos/pomora.webp", "alt": "Pantalla del temporizador de Pomora", "label": "Temporizador" }
+      }
     },
     "ArielBC910/proyecto_BDD_Arcam": {
       "name": "Arcam Fitness",
-      "description": "Repositorio público de Arcam. El código todavía no está disponible allí."
+      "description": "Sistema de gestión de gimnasio con un panel para consultar clientes, membresías y sedes.",
+      "logo": { "path": "proyectos/arcam-logo.webp", "alt": "Logo original de Arcam Fitness" },
+      "image": {
+        "path": "proyectos/arcam-panel.webp", "alt": "Vista de demostración del panel de Arcam Fitness", "label": "Panel · demo",
+        "secondary": { "path": "proyectos/arcam-acceso.webp", "alt": "Vista de acceso a Arcam Fitness", "label": "Acceso" }
+      }
     },
     "TheJhonatan144/huertosMedicinalesComunitarios": {
       "name": "Huertos Medicinales Comunitarios",
       "type": "academic",
       "description": "Aplicación educativa para gestionar huertos medicinales comunitarios, registrar evidencias y dar seguimiento al progreso.",
       "technologies": ["Java", "Spring Boot", "Thymeleaf", "PostgreSQL"],
-      "participation": { "label": "Mejoras al inicio, mapa y fichas públicas de comunidades", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/8" }
+      "participation": { "label": "Mejoras al inicio, mapa y fichas públicas de comunidades", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/8" },
+      "logo": { "path": "proyectos/allpana-logo.webp", "alt": "Emblema original de Allpana" },
+      "image": {
+        "path": "proyectos/allpana-inicio.webp", "alt": "Portada pública de Huertos Medicinales Comunitarios", "label": "Portada",
+        "secondary": { "path": "proyectos/allpana-mapa.webp", "alt": "Vista del mapa de Huertos Medicinales Comunitarios", "label": "Mapa" }
+      }
     },
     "ArielBC910/huertos-medicinales-comunitarios": {
       "name": "Huertos Medicinales Comunitarios · prototipo",
       "technologies": ["Java", "Spring Boot", "Thymeleaf", "PostgreSQL"],
-      "image": { "path": "proyectos/huertos.webp", "alt": "Portada del prototipo de Huertos Medicinales Comunitarios" }
+      "image": {
+        "path": "proyectos/huertos.webp", "alt": "Portada del prototipo de Huertos Medicinales Comunitarios", "label": "Portada",
+        "secondary": { "path": "proyectos/huertos-mapa.webp", "alt": "Mapa con datos de demostración del prototipo de Huertos", "label": "Mapa" }
+      }
     },
     "ArielBC910/ultimo-turno-proyecto1b": {
       "name": "Último turno",
       "type": "academic",
       "description": "Videojuego de terror y vigilancia nocturna en un restaurante, creado para Aplicaciones Web.",
       "technologies": ["JavaScript", "Phaser", "Vite"],
-      "image": { "path": "proyectos/ultimo-turno.webp", "alt": "Vista de la oficina en Último turno" }
+      "image": {
+        "path": "proyectos/ultimo-turno.webp", "alt": "Vista de la oficina en Último turno", "label": "Oficina",
+        "secondary": { "path": "proyectos/ultimo-turno-camaras.webp", "alt": "Monitor de cámaras del juego Último turno", "label": "Cámaras" }
+      }
     },
     "MayerliChavez/mantenimiento-software-equipo": {
       "name": "EPN Event Manager",
