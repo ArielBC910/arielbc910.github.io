@@ -1,0 +1,16 @@
+---
+import { siDiscord, siGithub, siInstagram, siSpotify, siTiktok } from 'simple-icons';
+
+const brands = {
+  discord: siDiscord, github: siGithub, instagram: siInstagram,
+  spotify: siSpotify, tiktok: siTiktok,
+};
+
+interface Props { name: keyof typeof brands | 'linkedin' }
+const { name } = Astro.props;
+---
+<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+  {name === 'linkedin' ? (
+    <path d="M21.5 0h-19A2.5 2.5 0 0 0 0 2.5v19A2.5 2.5 0 0 0 2.5 24h19a2.5 2.5 0 0 0 2.5-2.5v-19A2.5 2.5 0 0 0 21.5 0ZM7.1 20.3H3.6V9h3.5ZM5.4 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm15 12.8h-3.5v-5.5c0-1.4 0-3-1.8-3-1.9 0-2.2 1.4-2.2 2.9v5.6H9.4V9h3.4v1.5h.1a3.7 3.7 0 0 1 3.3-1.8c3.5 0 4.2 2.3 4.2 5.3Z" />
+  ) : <path d={brands[name].path} />}
+</svg>

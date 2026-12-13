@@ -1,0 +1,67 @@
+---
+import { ArrowUpRight, GitBranch } from '@lucide/astro';
+import { profile } from '../content';
+import { allProjects, githubActivity } from '../github';
+import CardHeading from './CardHeading.astro';
+
+const { contributions, events, languages, repositoryCount, updatedAt } = githubActivity;
+const days = contributions.slice(-182);
+const total = days.reduce((sum, day) => sum + day.count, 0);
+const firstDay = days[0] ? new Date(`${days[0].date}T00:00:00Z`).getUTCDay() : 0;
+const cells = [...Array<null>(firstDay).fill(null), ...days];
+const weeks = Math.ceil(cells.length / 7);
+const dates = new Intl.DateTimeFormat('es-EC', { day: 'numeric', month: 'short', timeZone: 'America/Guayaquil' });
+const dayLabels = new Intl.DateTimeFormat('es-EC', { dateStyle: 'long', timeZone: 'UTC' });
+const months = new Intl.DateTimeFormat('es-EC', { month: 'short', timeZone: 'UTC' });
+const monthCaptions = days.flatMap((day, index) => {
+  const date = new Date(`${day.date}T00:00:00Z`);
+  return date.getUTCDate() === 1 ? [{ text: months.format(date), column: Math.floor((index + firstDay) / 7) + 1 }] : [];
+}).filter(month => month.column <= weeks - 2);
+const languageTotal = languages.reduce((sum, [, count]) => sum + count, 0);
+const visibleLanguages = languages.slice(0, 5);
+const remaining = languages.slice(5).reduce((sum, [, count]) => sum + count, 0);
+if (remaining) visibleLanguages.push(['Otros', remaining]);
+const labelNames = new Map(allProjects.map(project => [project.key, project.name]));
+const eventLabels = events.map(event => {
+  const pullNumber = event.url.match(/\/pull\/(\d+)(?:#.*)?$/)?.[1];
+  return { ...event, label: pullNumber ? `${event.label} #${pullNumber}` : event.label };
+});
+---
+<section class="card activity" aria-labelledby="activity-title">
+  <div class="activity-header">
+    <CardHeading id="activity-title" title="Actividad en GitHub"><GitBranch size={19} aria-hidden="true" /></CardHeading>
+    <a class="text-link" href={profile.github}>Ver perfil <ArrowUpRight size={15} aria-hidden="true" /></a>
+  </div>
+  {(repositoryCount !== undefined || days.length > 0) && <dl class="activity-stats">
+    {repositoryCount !== undefined && <div><dt>Repos públicos</dt><dd>{repositoryCount}</dd></div>}
+    {days.length > 0 && <div><dt>Contribuciones visibles en 26 semanas</dt><dd>{total}</dd></div>}
+  </dl>}
+  {days.length > 0 && (
+    <figure class="github-calendar" style={`--weeks: ${weeks};`}>
+      <div class="calendar-months" aria-hidden="true">
+        {monthCaptions.map(month => <span style={`grid-column: ${month.column} / span 3`}>{month.text}</span>)}
+      </div>
+      <div class="calendar-grid" role="img" aria-label={`Calendario de GitHub con ${total} contribuciones visibles entre ${dayLabels.format(new Date(`${days[0].date}T00:00:00Z`))} y ${dayLabels.format(new Date(`${days[days.length - 1].date}T00:00:00Z`))}`}>
+        {cells.map(day => day
+          ? <span data-level={day.level} title={`${dayLabels.format(new Date(`${day.date}T00:00:00Z`))} · ${day.count} ${day.count === 1 ? 'contribución' : 'contribuciones'}`}></span>
+          : <span class="calendar-padding"></span>)}
+      </div>
+      <figcaption>Menos <span data-level="0"></span><span data-level="1"></span><span data-level="2"></span><span data-level="3"></span><span data-level="4"></span> Más</figcaption>
+    </figure>
+  )}
+  {visibleLanguages.length > 0 && <div class="language-distribution">
+    <h3>Lenguaje principal por repositorio</h3>
+    <div class="language-bar" aria-hidden="true">
+      {visibleLanguages.map(([, count], index) => <span data-language={index} style={`--weight: ${count / languageTotal};`}></span>)}
+    </div>
+    <ul>{visibleLanguages.map(([language, count], index) => <li data-language={index}>{language} <span>{count}</span></li>)}</ul>
+  </div>}
+  {eventLabels.length > 0 && <div class="recent-activity">
+    <h3>Actividad reciente</h3>
+    <ul>{eventLabels.map(event => <li>
+      <a href={event.url}>{event.label} · {labelNames.get(event.repo.toLowerCase()) ?? event.repo.split('/')[1]}</a>
+      <time datetime={event.date}>{dates.format(new Date(event.date))}</time>
+    </li>)}</ul>
+  </div>}
+  {updatedAt && <p class="snapshot-date">Datos del <time datetime={updatedAt}>{dates.format(new Date(updatedAt))}</time></p>}
+</section>

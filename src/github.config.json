@@ -1,0 +1,72 @@
+{
+  "username": "ArielBC910",
+  "excluded": ["ArielBC910/Lab_Git_GitHub24A", "richardriverag/Lab_Git_GitHub24A", "ArielBC910/arielbc910.github.io"],
+  "featured": ["ArielBC910/MiDia", "MayerliChavez/GR06_1BT3_622_26B", "ArielBC910/proyecto_BDD_Arcam", "TheJhonatan144/huertosMedicinalesComunitarios", "ArielBC910/ultimo-turno-proyecto1b", "ArielBC910/huertos-medicinales-comunitarios"],
+  "collaborations": [
+    "MayerliChavez/GR06_1BT3_622_26B",
+    "TheJhonatan144/huertosMedicinalesComunitarios",
+    "MayerliChavez/mantenimiento-software-equipo",
+    "prem-avalox/VAE_Auditor"
+  ],
+  "projects": {
+    "ArielBC910/MiDia": {
+      "name": "MiDia",
+      "type": "personal",
+      "description": "Una app en desarrollo para organizar tareas, tiempo y finanzas en un solo lugar.",
+      "technologies": ["Flutter", "Dart"],
+      "image": {
+        "path": "proyectos/midia-hoy.webp",
+        "thumbnail": "proyectos/midia-hoy-mini.webp",
+        "alt": "Vista Hoy de MiDia con tareas y el plan del día de demostración",
+        "secondary": {
+          "path": "proyectos/midia-presupuestos.webp",
+          "thumbnail": "proyectos/midia-presupuestos-mini.webp",
+          "alt": "Vista Presupuestos de MiDia con datos de demostración"
+        }
+      }
+    },
+    "MayerliChavez/GR06_1BT3_622_26B": {
+      "name": "Pomora",
+      "type": "academic",
+      "description": "Aplicación web de estudio con temporizador Pomodoro, historial y sesiones compartidas.",
+      "technologies": ["Java", "Jakarta Servlet", "JSP", "Hibernate", "H2"],
+      "participation": { "label": "Admisión a salas de estudio y verificación del flujo web", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/pull/41" },
+      "image": { "path": "proyectos/pomora.webp", "alt": "Pantalla del temporizador de Pomora" }
+    },
+    "ArielBC910/proyecto_BDD_Arcam": {
+      "name": "Arcam Fitness",
+      "description": "Repositorio público de Arcam. El código todavía no está disponible allí."
+    },
+    "TheJhonatan144/huertosMedicinalesComunitarios": {
+      "name": "Huertos Medicinales Comunitarios",
+      "type": "academic",
+      "description": "Aplicación educativa para gestionar huertos medicinales comunitarios, registrar evidencias y dar seguimiento al progreso.",
+      "technologies": ["Java", "Spring Boot", "Thymeleaf", "PostgreSQL"],
+      "participation": { "label": "Mejoras al inicio, mapa y fichas públicas de comunidades", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/8" }
+    },
+    "ArielBC910/huertos-medicinales-comunitarios": {
+      "name": "Huertos Medicinales Comunitarios · prototipo",
+      "technologies": ["Java", "Spring Boot", "Thymeleaf", "PostgreSQL"],
+      "image": { "path": "proyectos/huertos.webp", "alt": "Portada del prototipo de Huertos Medicinales Comunitarios" }
+    },
+    "ArielBC910/ultimo-turno-proyecto1b": {
+      "name": "Último turno",
+      "type": "academic",
+      "description": "Videojuego de terror y vigilancia nocturna en un restaurante, creado para Aplicaciones Web.",
+      "technologies": ["JavaScript", "Phaser", "Vite"],
+      "image": { "path": "proyectos/ultimo-turno.webp", "alt": "Vista de la oficina en Último turno" }
+    },
+    "MayerliChavez/mantenimiento-software-equipo": {
+      "name": "EPN Event Manager",
+      "type": "academic",
+      "technologies": ["TypeScript", "NestJS", "TypeORM", "SQLite"],
+      "participation": { "label": "Optimización del listado y estadísticas de eventos", "url": "https://github.com/MayerliChavez/mantenimiento-software-equipo/pull/5" }
+    },
+    "prem-avalox/VAE_Auditor": {
+      "type": "academic",
+      "description": "Proyecto académico de Inteligencia Artificial y Aprendizaje Automático.",
+      "technologies": ["Python", "PyTorch", "scikit-learn"],
+      "participation": { "label": "Pull request en el repositorio del equipo", "url": "https://github.com/prem-avalox/VAE_Auditor/pull/2" }
+    }
+  }
+}

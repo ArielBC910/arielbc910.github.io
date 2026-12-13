@@ -1,0 +1,284 @@
+---
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource-variable/space-grotesk/wght.css';
+import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../styles/site.css';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, Copy, GraduationCap, Mail, MapPin, Moon, Share2, Sparkles, Sun, UserRound } from '@lucide/astro';
+import BrandIcon from '../components/BrandIcon.astro';
+import CardHeading from '../components/CardHeading.astro';
+import CopyButton from '../components/CopyButton.astro';
+import Projects from '../components/Projects.astro';
+import GitHubActivity from '../components/GitHubActivity.astro';
+import TechnologyStack from '../components/TechnologyStack.astro';
+import ShareDialog from '../components/ShareDialog.astro';
+import { education, experiences, interests, profile, socials } from '../content';
+import { publicAddress } from '../public-address';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonicalUrl = publicAddress(Astro.site);
+const pageTitle = `${profile.name} · Espacio personal`;
+const description = 'Soy Ariel Baldeón, estudiante de Ingeniería de Software. Aquí comparto MiDia, mis proyectos de software y lo que disfruto fuera del código.';
+const socialImage = new URL('og-ariel.jpg', canonicalUrl).href;
+const socialImageAlt = 'Ariel Baldeón, monograma AB y la frase Per aspera, ad astra sobre un fondo turquesa.';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: canonicalUrl,
+  sameAs: socials.flatMap(social => 'url' in social ? [social.url] : []),
+};
+const cvFile = profile.cv?.path.replaceAll('\\', '/').replace(/^\/+/, '');
+const cvPath = cvFile && /\.pdf$/i.test(cvFile) && !cvFile.split('/').includes('..') &&
+  existsSync(resolve('public', cvFile))
+  ? `${base}/${cvFile.split('/').map(encodeURIComponent).join('/')}`
+  : null;
+let playlistEmbed: string | null = null;
+if (profile.spotifyPlaylistUrl) {
+  try {
+    const url = new URL(profile.spotifyPlaylistUrl);
+    const playlist = url.pathname.match(/^\/(?:intl-[a-z]+\/)?(?:embed\/)?playlist\/([\da-z]+)\/?$/i)?.[1];
+    if (url.origin === 'https://open.spotify.com' && playlist) playlistEmbed = `https://open.spotify.com/embed/playlist/${playlist}`;
+  } catch {}
+}
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.fullName} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta property="profile:first_name" content={profile.displayName.first} />
+    <meta property="profile:last_name" content={profile.displayName.last} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person).replaceAll('<', '\\u003c')}></script>
+    <script is:inline>
+      if (matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.systemTheme = 'light';
+      try {
+        const theme = localStorage.getItem('ariel-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#inicio">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#inicio"><span class="wordmark-icon"><Sparkles size={17} aria-hidden="true" /></span>{profile.name}</a>
+        <nav aria-label="Navegación principal">
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="header-actions">
+          <button class="header-share" type="button" aria-haspopup="dialog" aria-controls="compartir" data-open-share hidden>
+            <Share2 size={17} aria-hidden="true" /><span>Compartir</span>
+          </button>
+          <button class="theme-toggle" type="button" aria-label="Modo claro" aria-pressed="false">
+            <Sun class="sun-icon" size={19} aria-hidden="true" />
+            <Moon class="moon-icon" size={19} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="bento wrapper" id="inicio">
+      <section class="card hero" aria-labelledby="nombre">
+        <div class="hero-art" aria-hidden="true">
+          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>
+          <span class="orbital-core">✦</span><span class="star star-one">✦</span><span class="star star-two">✧</span><span class="star star-three">✦</span>
+          <span class="orbit-node"></span><span class="orbit-node second"></span>
+          <span class="constellation">
+            <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <path pathLength="1" d="m37 157 38-45 38 19 52-69 40-17" />
+              <circle cx="37" cy="157" r="3" /><circle cx="75" cy="112" r="4" />
+              <circle cx="113" cy="131" r="3" /><circle cx="165" cy="62" r="4" /><circle cx="205" cy="45" r="2.5" />
+            </svg>
+          </span>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> Mi espacio personal</p>
+          <h1 id="nombre">{profile.displayName.first}<br /><em>{profile.displayName.last}<span aria-hidden="true">.</span></em></h1>
+          <p class="hero-role">{profile.role}</p>
+          <button class="motto" type="button" aria-pressed="false" data-motto>
+            <Sparkles size={16} aria-hidden="true" /><span lang="la">{profile.motto}</span><span class="sr-only"> Mostrar constelación</span>
+          </button>
+        </div>
+        <a class="hero-jump icon-link" href="#sobre-mi" aria-label="Ir a Sobre mí"><ArrowDown size={19} aria-hidden="true" /></a>
+      </section>
+
+      <section class="card profile" aria-labelledby="enlaces">
+        <div class="profile-intro">
+          <div class="avatar" aria-label="Monograma AB" role="img">{profile.initials}<span aria-hidden="true">✦</span></div>
+          <div>
+            <p class="profile-name">{profile.fullName}</p>
+            <p class="location"><MapPin size={15} aria-hidden="true" />{profile.location} <span aria-hidden="true">·</span> {profile.age} años</p>
+          </div>
+        </div>
+        <h2 class="links-heading" id="enlaces">Encuéntrame en</h2>
+        <ul class="social-grid">
+          {socials.map(social => (
+            <li>
+              {'copy' in social ? (
+                <CopyButton subject="usuario de Discord" value={social.copy} class="social-link">
+                  <span class="social-icon"><BrandIcon name={social.key} /></span>{social.label}<Copy class="social-direction" size={14} aria-hidden="true" />
+                </CopyButton>
+              ) : (
+                <a href={social.url} class="social-link" data-brand={social.key}><span class="social-icon"><BrandIcon name={social.key} /></span>{social.label}<ArrowUpRight class="social-direction" size={14} aria-hidden="true" /></a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <a class="profile-mail" href="#contacto"><Mail size={17} aria-hidden="true" /> Contacto <ArrowDown size={15} aria-hidden="true" /></a>
+      </section>
+
+      <section class="card about" id="sobre-mi" aria-labelledby="about-title">
+        <CardHeading id="about-title" title="Sobre mí"><UserRound size={19} aria-hidden="true" /></CardHeading>
+        {profile.about.map((paragraph, index) => <p class:list={{ 'about-lead': index === 0 }}>{paragraph}</p>)}
+      </section>
+
+      <Projects />
+
+      <section class="card education" aria-labelledby="education-title">
+        <CardHeading id="education-title" title={experiences.length ? 'Formación y experiencias' : 'Formación'}><GraduationCap size={20} aria-hidden="true" /></CardHeading>
+        <ul class="timeline">
+          {education.map(item => <li><strong>{item.title}</strong><span>{item.organization}</span>{item.status && <small>{item.status}</small>}</li>)}
+          {experiences.map(item => <li>
+            {item.image && <img class="experience-image" src={`${base}/${item.image.path.replace(/^\//, '')}`} alt={item.image.alt} loading="lazy" decoding="async" />}
+            <strong>{item.url ? <a class="experience-link" href={item.url}>{item.title} <ArrowUpRight size={14} aria-hidden="true" /></a> : item.title}</strong>
+            <span>{item.organization}{item.date && ` · ${item.date}`}</span>
+            <small>{item.type}</small>
+          </li>)}
+        </ul>
+      </section>
+
+      <section class="card interests" aria-labelledby="interests-title">
+        <CardHeading id="interests-title" title="Fuera del código"><Sparkles size={19} aria-hidden="true" /></CardHeading>
+        <ul class="tags interest-tags">
+          {interests.map(({ label, icon: Icon, mascot }) => (
+            <li class:list={{ 'interest-with-action': mascot }}>
+              {mascot ? (
+                <button class="interest-action" type="button" aria-expanded="false" aria-controls="mascota"><span><Icon size={17} aria-hidden="true" /></span>{label}</button>
+              ) : <><span><Icon size={17} aria-hidden="true" /></span>{label}</>}
+            </li>
+          ))}
+        </ul>
+        <div class="mascot-note" id="mascota" hidden>
+          <span class="mascot-sprite" style={`--mascot: url("${base}/proyectos/midia-mascota.webp")`} aria-hidden="true"></span>
+          <p>El gato de MiDia encontró un lugar entre las estrellas.</p>
+        </div>
+      </section>
+
+      <section class="card spotify" aria-labelledby="spotify-title">
+        <CardHeading id="spotify-title" title="Música pop"><BrandIcon name="spotify" /></CardHeading>
+        {playlistEmbed ? (
+          <iframe title="Playlist de Ariel en Spotify" src={playlistEmbed} width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        ) : (
+          <div class="music-art" aria-hidden="true">
+            <span class="vinyl"></span>
+            <div class="sound-bars">{[16, 27, 19, 33, 16, 29, 43, 32, 15, 20, 12].map((height, index) => <i style={`--bar:${height}px; --delay:${index * 35}ms`}></i>)}</div>
+          </div>
+        )}
+        <a class="text-link" href={profile.spotify}>Mi perfil en Spotify <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </section>
+
+      <GitHubActivity />
+      <TechnologyStack />
+
+      <section class="card contact" id="contacto" aria-labelledby="contact-title">
+        <CardHeading id="contact-title" title={cvPath ? 'Contacto y CV' : 'Contacto'}><Mail size={19} aria-hidden="true" /></CardHeading>
+        <div class="email-row">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <CopyButton subject="dirección de correo" value={profile.email} class="icon-link" />
+        </div>
+        <a class="text-link vcard-link" href={`${base}/contacto.vcf`} download="ariel-baldeon.vcf"><ArrowDownToLine size={16} aria-hidden="true" /> Guardar contacto</a>
+        {cvPath ? (
+          <div class="cv-links">
+            <a class="text-link" href={cvPath}>Ver CV <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a class="text-link" href={cvPath} download>Descargar CV <ArrowDownToLine size={15} aria-hidden="true" /></a>
+          </div>
+        ) : null}
+      </section>
+    </main>
+
+    <footer class="footer wrapper"><span>{profile.name}</span><span><Sparkles size={14} aria-hidden="true" /><span lang="la">{profile.motto}</span></span></footer>
+    <ShareDialog />
+    <p class="copy-status" role="status" aria-live="polite"></p>
+    <script>
+      const root = document.documentElement;
+      const systemTheme = matchMedia('(prefers-color-scheme: light)');
+      const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      const lightIsActive = () => root.dataset.theme === 'light' || (!root.dataset.theme && systemTheme.matches);
+      const updateThemeButton = () => themeButton?.setAttribute('aria-pressed', String(lightIsActive()));
+      updateThemeButton();
+      systemTheme.addEventListener('change', () => {
+        root.dataset.systemTheme = systemTheme.matches ? 'light' : 'dark';
+        updateThemeButton();
+      });
+      themeButton?.addEventListener('click', () => {
+        const theme = lightIsActive() ? 'dark' : 'light';
+        root.dataset.theme = theme;
+        try { localStorage.setItem('ariel-theme', theme); } catch {}
+        updateThemeButton();
+      });
+
+      const status = document.querySelector<HTMLElement>('.copy-status');
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button => {
+        let clearStatus = 0;
+        button.addEventListener('click', async () => {
+          const feedback = button.closest('dialog')?.querySelector<HTMLElement>('[data-copy-status]') ?? status;
+          if (!feedback || !button.dataset.copy) return;
+          const value = button.dataset.copy;
+          window.clearTimeout(clearStatus);
+          try {
+            await navigator.clipboard.writeText(value);
+            feedback.textContent = `Copiado: ${value}`;
+            button.dataset.copied = '';
+            clearStatus = window.setTimeout(() => {
+              delete button.dataset.copied;
+              if (feedback.textContent === `Copiado: ${value}`) feedback.textContent = '';
+            }, 3500);
+          } catch {
+            delete button.dataset.copied;
+            feedback.textContent = `Copia manualmente: ${value}`;
+            button.closest('dialog')?.querySelector<HTMLInputElement>('.share-address')?.focus();
+          }
+        });
+      });
+
+      const motto = document.querySelector<HTMLButtonElement>('[data-motto]');
+      motto?.addEventListener('click', () => {
+        const visible = motto.getAttribute('aria-pressed') !== 'true';
+        motto.setAttribute('aria-pressed', String(visible));
+        motto.closest('.hero')?.toggleAttribute('data-constellation', visible);
+      });
+
+      const cat = document.querySelector<HTMLButtonElement>('.interest-action');
+      const mascot = document.querySelector<HTMLElement>('.mascot-note');
+      if (cat && mascot) cat.addEventListener('click', () => {
+        mascot.hidden = !mascot.hidden;
+        cat.setAttribute('aria-expanded', String(!mascot.hidden));
+      });
+    </script>
+  </body>
+</html>

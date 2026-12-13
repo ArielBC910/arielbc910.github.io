@@ -1,0 +1,45 @@
+---
+import { Code2 } from '@lucide/astro';
+import {
+  siCss3, siDart, siDocker, siFlutter, siGit, siHibernate, siHtml5, siJavascript, siOpenjdk,
+  siNestjs, siPostgresql, siPython, siPytorch, siScikitlearn, siSpringboot, siSqlite,
+  siThymeleaf, siTypeorm, siTypescript, siVite, siCplusplus,
+} from 'simple-icons';
+import { confirmedTechnologies } from '../content';
+import { detectedTechnologies } from '../github';
+import CardHeading from './CardHeading.astro';
+
+const iconByName: Record<string, { path: string }> = {
+  'C++': siCplusplus, CSS: siCss3, Dart: siDart, Docker: siDocker, Dockerfile: siDocker, Flutter: siFlutter,
+  Git: siGit, Hibernate: siHibernate, HTML: siHtml5, Java: siOpenjdk, JavaScript: siJavascript,
+  NestJS: siNestjs, PostgreSQL: siPostgresql, Python: siPython, PyTorch: siPytorch,
+  'scikit-learn': siScikitlearn, 'Spring Boot': siSpringboot, SQLite: siSqlite, Thymeleaf: siThymeleaf,
+  TypeORM: siTypeorm, TypeScript: siTypescript, Vite: siVite,
+};
+const categories = [
+  { name: 'Lenguajes', members: ['Dart', 'Java', 'JavaScript', 'TypeScript', 'Python', 'C++'] },
+  { name: 'Web y frameworks', members: ['Flutter', 'Spring Boot', 'NestJS', 'Thymeleaf', 'Phaser', 'Jakarta Servlet', 'JSP', 'HTML', 'CSS'] },
+  { name: 'Datos y aprendizaje automático', members: ['PostgreSQL', 'H2', 'SQLite', 'Hibernate', 'TypeORM', 'PyTorch', 'scikit-learn'] },
+  { name: 'Herramientas', members: ['Vite', 'Docker', 'Git', 'PowerShell'] },
+];
+const detected = new Set(detectedTechnologies.map(name => name === 'Dockerfile' ? 'Docker' : name));
+const techGroups = categories.map(category => ({ label: category.name, names: category.members.filter(name => detected.has(name)) }));
+const categorized = new Set(techGroups.flatMap(group => group.names));
+const other = [...detected].filter(name => !categorized.has(name));
+if (other.length) techGroups.push({ label: 'Otras', names: other });
+---
+{(detected.size || confirmedTechnologies.length) > 0 && <section class="card learning" aria-labelledby="stack-title">
+  <CardHeading id="stack-title" title="Tecnologías"><Code2 size={19} aria-hidden="true" /></CardHeading>
+  {detected.size > 0 && <p class="section-caption">Usadas en mis proyectos</p>}
+  {[...techGroups, { label: 'Confirmadas por mí', names: confirmedTechnologies }].filter(group => group.names.length > 0).map(group =>
+    <div class="tech-group">
+      <h3>{group.label}</h3>
+      <ul class="tags">{group.names.map(name => <li>
+        {iconByName[name]
+          ? <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d={iconByName[name].path} /></svg>
+          : <Code2 size={15} aria-hidden="true" />}
+        {name}
+      </li>)}</ul>
+    </div>
+  )}
+</section>}

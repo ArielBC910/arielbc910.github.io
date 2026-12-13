@@ -1,0 +1,21 @@
+{
+  "name": "ariel-baldeon-personal-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync:github": "node scripts/sync-github.mjs",
+    "validate:build": "node scripts/validate-build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.8",
+    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "@lucide/astro": "^1.91.0",
+    "astro": "^5.18.0",
+    "qrcode-generator": "^2.0.4",
+    "simple-icons": "^14.15.0"
+  }
+}

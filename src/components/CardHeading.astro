@@ -1,0 +1,5 @@
+---
+interface Props { title: string; id: string }
+const { title, id } = Astro.props;
+---
+<h2 class="card-heading" id={id}><span class="heading-icon"><slot /></span>{title}</h2>
