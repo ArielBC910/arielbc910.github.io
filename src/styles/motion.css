@@ -17,8 +17,9 @@
   }
 }
 
-.hero-line { display: block; animation: letter-rise 650ms var(--ease) backwards; }
-.hero-line + .hero-line { animation-delay: 95ms; }
+.hero-line { display: block; }
+.typed-letter { position: relative; --type-at: calc(120ms + var(--letter) * 79ms); animation: type-letter 1ms steps(1, end) var(--type-at) backwards; }
+.typed-letter::after { position: absolute; inset: .18em -.025em .08em auto; width: 2px; background: var(--accent); opacity: 0; content: ""; animation: type-caret 79ms linear var(--type-at); }
 .hero .hero-role { animation: letter-rise 620ms var(--ease) 155ms backwards; }
 .hero-actions {
   display: flex;
@@ -133,6 +134,8 @@
 .orbit-stops a:is(:hover,:focus-visible) .stop-arrow { transform: translate(2px, -2px); }
 
 @keyframes read-page { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes type-letter { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes type-caret { 0%, 78% { opacity: .95; } 100% { opacity: 0; } }
 @keyframes letter-rise { from { opacity: 0; translate: 0 15px; } to { opacity: 1; translate: 0 0; } }
 @keyframes core-rise { from { opacity: .2; scale: .76; } to { opacity: 1; scale: 1; } }
 @keyframes track-rise { from { opacity: 0; translate: 0 10px; } }

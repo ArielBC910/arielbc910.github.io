@@ -1,6 +1,6 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-const cards = document.querySelectorAll<HTMLElement>('.bento > .card:not(.hero, .profile)');
+const cards = document.querySelectorAll<HTMLElement>('.portfolio-flow > .card:not(.hero, .profile)');
 
 if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
   const seen = new WeakSet<Element>();

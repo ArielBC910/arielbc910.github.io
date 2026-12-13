@@ -1,0 +1,249 @@
+type GraphNode = {
+  id: string;
+  label: string;
+  kind: string;
+  subtitle: string;
+  links: { label: string; href: string }[];
+  skills?: string[];
+};
+
+function svgElement<K extends keyof SVGElementTagNameMap>(tag: K) {
+  return document.createElementNS('http://www.w3.org/2000/svg', tag);
+}
+
+export function mountSkills(root: HTMLElement) {
+  const stage = root.querySelector<HTMLElement>('.skill-stage');
+  const svg = stage?.querySelector('svg');
+  const choice = root.querySelector<HTMLSelectElement>('select');
+  const detail = root.querySelector<HTMLElement>('.skill-detail');
+  const title = detail?.querySelector('h3');
+  const subtitle = detail?.querySelector('p');
+  const list = detail?.querySelector('ul');
+  if (!stage || !svg || !choice || !detail || !title || !subtitle || !list || !root.dataset.skillGraph ||
+    !('ResizeObserver' in window)) return;
+
+  const graph: GraphNode[] = JSON.parse(root.dataset.skillGraph);
+  const projects = graph.filter(node => node.kind === 'project');
+  const skills = graph.filter(node => node.kind !== 'project');
+  const distributed = [skills, projects].flatMap(group =>
+    group.map((node, index) => ({ node, position: (index + .5) / group.length })))
+    .sort((a, b) => a.position - b.position);
+  const nodes = distributed.map(({ node }, index) => {
+    const point = svgElement('g');
+    const hit = svgElement('circle');
+    const halo = svgElement('circle');
+    const star = svgElement('circle');
+    const caption = svgElement('text');
+    const project = node.kind === 'project';
+    const angle = index * Math.PI * (3 - Math.sqrt(5));
+    const y = 1 - 2 * (index + .5) / graph.length;
+    const ring = Math.sqrt(1 - y * y);
+    const radius = project ? 126 : 174;
+    point.dataset.node = node.id;
+    point.dataset.kind = node.kind;
+    point.classList.add('skill-point');
+    hit.setAttribute('r', project ? '22' : '17');
+    hit.classList.add('skill-hit');
+    halo.setAttribute('r', project ? '15' : '11');
+    halo.classList.add('skill-halo');
+    star.setAttribute('r', project ? '7' : '5');
+    star.classList.add('skill-star');
+    caption.setAttribute('y', project ? '23' : '19');
+    caption.textContent = node.label === 'Huertos Medicinales Comunitarios' ? 'Huertos Medicinales' : node.label;
+    point.append(hit, halo, star, caption);
+    return { ...node, point, caption, x: Math.cos(angle) * ring * radius, y: y * radius, z: Math.sin(angle) * ring * radius, px: 0, py: 0, depth: 0, perspective: 1 };
+  });
+  const byId = new Map(nodes.map(node => [node.id, node]));
+  const edges = nodes.flatMap(from => (from.skills ?? []).flatMap(id => {
+    const to = byId.get(id);
+    if (!to) return [];
+    const line = svgElement('line');
+    svg.append(line);
+    return [{ from, to, line }];
+  }));
+  nodes.forEach(({ point }) => svg.append(point));
+
+  const initial = { yaw: -.30, pitch: .18, zoom: 1 };
+  let { yaw, pitch, zoom } = initial;
+  let width = 0;
+  let height = 0;
+  let filter = 'all';
+  let selected = '';
+  let hovered = '';
+  let frame = 0;
+
+  function paint() {
+    frame = 0;
+    const scale = Math.min(width / 420, height / 395) * zoom;
+    const sinYaw = Math.sin(yaw);
+    const cosYaw = Math.cos(yaw);
+    const sinPitch = Math.sin(pitch);
+    const cosPitch = Math.cos(pitch);
+    const active = hovered || selected;
+    const related = new Set<string>([active]);
+    edges.forEach(({ from, to }) => {
+      if (from.id === active) related.add(to.id);
+      if (to.id === active) related.add(from.id);
+    });
+
+    nodes.forEach(node => {
+      const x = node.x * cosYaw - node.z * sinYaw;
+      const z = node.x * sinYaw + node.z * cosYaw;
+      const y = node.y * cosPitch - z * sinPitch;
+      node.depth = node.y * sinPitch + z * cosPitch;
+      const perspective = node.perspective = 660 / (660 - node.depth);
+      node.px = width / 2 + x * scale * perspective;
+      node.py = height / 2 + y * scale * perspective;
+      node.point.setAttribute('transform', `translate(${node.px} ${node.py}) scale(${perspective})`);
+      const filtered = filter !== 'all' && node.kind !== filter &&
+        !edges.some(({ from, to }) => (node === from && to.kind === filter) || (node === to && from.kind === filter));
+      node.point.classList.toggle('is-filtered', filtered);
+      node.point.classList.toggle('is-dim', Boolean(active) && !related.has(node.id));
+      node.point.classList.toggle('is-active', node.id === active);
+    });
+
+    const priority = (node: (typeof nodes)[number]) =>
+      (node.id === active ? 1000 : 0) + (related.has(node.id) ? 400 : 0) + (node.kind === 'project' ? 120 : 0) + node.depth;
+    const labels: { left: number; right: number; top: number; bottom: number }[] = [];
+    [...nodes].sort((a, b) => priority(b) - priority(a)).forEach(node => {
+      const half = (node.caption.textContent?.length ?? 0) * 3.4 * node.perspective;
+      const baseline = node.py + (node.kind === 'project' ? 23 : 19) * node.perspective;
+      const box = { left: node.px - half, right: node.px + half, top: baseline - 15, bottom: baseline + 4 };
+      const overlaps = labels.some(label => box.left < label.right && box.right > label.left && box.top < label.bottom && box.bottom > label.top);
+      const crowded = width < 540 && filter === 'all' && node.kind !== 'project' && node.depth < 35;
+      const show = !node.point.classList.contains('is-filtered') && !overlaps && (!crowded || related.has(node.id));
+      node.caption.classList.toggle('skill-label-muted', !show);
+      if (show) labels.push(box);
+    });
+
+    edges.forEach(({ from, to, line }) => {
+      line.setAttribute('x1', String(from.px));
+      line.setAttribute('x2', String(to.px));
+      line.setAttribute('y1', String(from.py));
+      line.setAttribute('y2', String(to.py));
+      line.classList.toggle('is-filtered', filter !== 'all' && from.kind !== filter && to.kind !== filter);
+      line.classList.toggle('is-active', Boolean(active) && (from.id === active || to.id === active));
+    });
+  }
+
+  function render() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+
+  function select(id: string) {
+    const node = byId.get(id);
+    selected = id;
+    choice!.value = id;
+    detail!.hidden = !node;
+    if (node) {
+      title!.textContent = node.label;
+      subtitle!.textContent = node.skills ? 'Tecnologías y repositorio' : node.links.length ? `${node.subtitle} · Presente en estos proyectos` : node.subtitle;
+      const tags = (node.skills ?? []).flatMap(skillId => byId.get(skillId) ?? []).map(skill => {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = skill.label;
+        button.addEventListener('click', () => {
+          select(skill.id);
+          choice!.focus();
+        });
+        item.append(button);
+        return item;
+      });
+      const links = node.links.map(({ href, label }) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = label;
+        item.append(link);
+        return item;
+      });
+      list!.replaceChildren(...tags, ...links);
+    }
+    render();
+  }
+
+  const filters = root.querySelectorAll<HTMLButtonElement>('[data-skill-filter]');
+  function setFilter(kind: string) {
+    filter = kind;
+    hovered = '';
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.skillFilter === kind)));
+    if (selected) select('');
+    else render();
+  }
+  filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.skillFilter ?? 'all')));
+  choice.addEventListener('change', () => {
+    const id = choice.value;
+    if (filter !== 'all') setFilter('all');
+    select(id);
+  });
+
+  function act(action: string) {
+    switch (action) {
+      case 'left': yaw -= .23; break;
+      case 'right': yaw += .23; break;
+      case 'up': pitch -= .2; break;
+      case 'down': pitch += .2; break;
+      case 'in': zoom = Math.min(1.55, zoom + .16); break;
+      case 'out': zoom = Math.max(.7, zoom - .16); break;
+      case 'reset': ({ yaw, pitch, zoom } = initial); break;
+    }
+    render();
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-skill-action]').forEach(button =>
+    button.addEventListener('click', () => act(button.dataset.skillAction ?? '')));
+  const keyActions: Record<string, string> = {
+    ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', '+': 'in', '=': 'in', '-': 'out', Home: 'reset',
+  };
+  stage.addEventListener('keydown', event => {
+    if (!Object.hasOwn(keyActions, event.key)) return;
+    event.preventDefault();
+    act(keyActions[event.key]);
+  });
+
+  function nodeAt(event: PointerEvent) {
+    return (event.target instanceof Element ? event.target.closest<SVGGElement>('[data-node]')?.dataset.node : '') ?? '';
+  }
+  let drag: { pointer: number; startX: number; startY: number; yaw: number; pitch: number; id: string; moved: boolean } | undefined;
+  stage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = { pointer: event.pointerId, startX: event.clientX, startY: event.clientY, yaw, pitch, id: nodeAt(event), moved: false };
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', event => {
+    if (drag?.pointer === event.pointerId) {
+      const x = event.clientX - drag.startX;
+      const y = event.clientY - drag.startY;
+      if (!drag.moved && Math.hypot(x, y) < 5) return;
+      drag.moved = true;
+      hovered = '';
+      yaw = drag.yaw + x * .009;
+      pitch = drag.pitch + y * .009;
+      stage.dataset.dragging = '';
+    } else if (event.pointerType === 'mouse') {
+      const id = nodeAt(event);
+      if (id === hovered) return;
+      hovered = id;
+    } else return;
+    render();
+  });
+  stage.addEventListener('pointerup', event => {
+    if (drag?.pointer === event.pointerId && !drag.moved && drag.id) select(drag.id);
+  });
+  stage.addEventListener('lostpointercapture', () => {
+    drag = undefined;
+    delete stage.dataset.dragging;
+  });
+  stage.addEventListener('pointerleave', () => {
+    hovered = '';
+    render();
+  });
+
+  root.hidden = false;
+  root.parentElement?.querySelector('details')?.removeAttribute('open');
+  new ResizeObserver(([entry]) => {
+    ({ width, height } = entry.contentRect);
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    render();
+  }).observe(stage);
+}

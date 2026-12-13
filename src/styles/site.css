@@ -92,19 +92,6 @@ nav a:hover, .email-row a:hover { color: var(--accent); }
 .theme-toggle[aria-pressed="true"] .sun-icon { display: none; }
 .theme-toggle[aria-pressed="true"] .moon-icon { display: block; }
 
-.bento {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-areas:
-    "hero hero hero hero hero hero hero hero profile profile profile profile"
-    "about about about about projects projects projects projects projects projects projects projects"
-    "education education education interests interests interests interests interests spotify spotify spotify spotify"
-    "activity activity activity activity activity learning learning learning learning learning learning learning"
-    "orbit-map orbit-map orbit-map orbit-map orbit-map orbit-map orbit-map orbit-map orbit-map orbit-map orbit-map orbit-map"
-    "contact contact contact contact contact contact contact contact contact contact contact contact";
-  gap: 16px;
-  padding-block: 32px 26px;
-}
 .card {
   min-width: 0;
   background: var(--surface);
@@ -158,7 +145,7 @@ nav a:hover, .email-row a:hover { color: var(--accent); }
 .eyebrow span { width: 7px; height: 7px; background: currentColor; border-radius: 50%; }
 .hero h1 { font: 700 clamp(4.15rem, 7.3vw, 7rem)/.86 var(--display); letter-spacing: -.085em; }
 .hero h1 em { color: var(--accent); font-style: normal; }
-.hero h1 em span { font-size: .78em; }
+.hero h1 em span:last-child { font-size: .78em; }
 .hero .hero-role { margin-top: 22px; font-size: clamp(.93rem, 1.8vw, 1.12rem); font-weight: 500; }
 .hero .motto {
   display: inline-flex;
@@ -533,7 +520,6 @@ body, .site-header, .card { transition: background-color 250ms var(--ease), bord
 
 @media (max-width: 990px) {
   .wrapper, .header-inner { width: calc(100% - 40px); }
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "hero profile" "about projects" "education interests" "activity learning" "orbit-map orbit-map" "spotify contact"; }
   .hero { min-height: 362px; }
   .hero h1 { font-size: clamp(3.4rem, 7.8vw, 5.3rem); }
   .hero-art { right: -11%; width: 60%; opacity: .67; }
@@ -554,7 +540,6 @@ body, .site-header, .card { transition: background-color 250ms var(--ease), bord
   .header-inner nav { order: 1; width: 100%; justify-content: space-around; }
   .header-share { min-width: 44px; padding-inline: 9px; }
   nav a { display: inline-flex; align-items: center; min-height: 42px; padding-inline: 8px; }
-  .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "profile" "about" "projects" "education" "interests" "spotify" "activity" "learning" "orbit-map" "contact"; gap: 12px; padding-top: 16px; }
   .card { padding: 18px; --radius: 17px; }
   .hero { min-height: 310px; padding-inline: 24px; }
   .hero h1 { font-size: clamp(3.25rem, 12vw, 5rem); }

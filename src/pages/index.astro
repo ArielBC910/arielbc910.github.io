@@ -4,6 +4,7 @@ import '@fontsource-variable/space-grotesk/wght.css';
 import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import '../styles/site.css';
 import '../styles/motion.css';
+import '../styles/portfolio-flow.css';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Copy, GraduationCap, Mail, MapPin, Moon, Share2, Sparkles, Sun, UserRound } from '@lucide/astro';
@@ -20,6 +21,8 @@ import { publicAddress } from '../public-address';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonicalUrl = publicAddress(Astro.site);
+const firstName = Array.from(profile.displayName.first);
+const lastName = Array.from(profile.displayName.last + '.');
 const pageTitle = `${profile.name} · Espacio personal`;
 const description = 'Soy Ariel Baldeón, estudiante de Ingeniería de Software. Aquí comparto MiDia, mis proyectos de software y lo que disfruto fuera del código.';
 const socialImage = new URL('og-ariel.jpg', canonicalUrl).href;
@@ -91,6 +94,7 @@ if (profile.spotifyPlaylistUrl) {
         <nav aria-label="Navegación principal">
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#proyectos">Proyectos</a>
+          <a href="#tecnologias">Tecnologías</a>
           <a href="#contacto">Contacto</a>
         </nav>
         <div class="header-actions">
@@ -105,7 +109,7 @@ if (profile.spotifyPlaylistUrl) {
       </div>
     </header>
 
-    <main class="bento wrapper" id="inicio">
+    <main class="portfolio-flow wrapper" id="inicio">
       <section class="card hero" aria-labelledby="nombre">
         <div class="hero-art" aria-hidden="true">
           <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>
@@ -119,9 +123,15 @@ if (profile.spotifyPlaylistUrl) {
             </svg>
           </span>
         </div>
+        <figure class="hero-portrait">
+          <img src={`${base}/perfil/ariel-portada.webp`} alt="Autorretrato de Ariel Baldeón frente a un espejo" width="570" height="691" fetchpriority="high" decoding="async" />
+        </figure>
         <div class="hero-content">
           <p class="eyebrow"><span></span> Mi espacio personal</p>
-          <h1 id="nombre"><span class="hero-line">{profile.displayName.first}</span> <em class="hero-line">{profile.displayName.last}<span aria-hidden="true">.</span></em></h1>
+          <h1 id="nombre"><span class="sr-only">{profile.name}</span>
+            <span class="hero-line" aria-hidden="true">{firstName.map((letter, index) => <span class="typed-letter" style={`--letter:${index}`}>{letter}</span>)}</span>
+            <em class="hero-line" aria-hidden="true">{lastName.map((letter, index) => <span class="typed-letter" style={`--letter:${index + firstName.length}`}>{letter}</span>)}</em>
+          </h1>
           <p class="hero-role">{profile.role}</p>
           <div class="hero-actions">
             <a class="hero-project-link" href="#proyectos">Ver proyectos <ArrowRight size={17} aria-hidden="true" /></a>
@@ -159,8 +169,13 @@ if (profile.spotifyPlaylistUrl) {
       </section>
 
       <section class="card about" id="sobre-mi" aria-labelledby="about-title">
-        <CardHeading id="about-title" title="Sobre mí"><UserRound size={19} aria-hidden="true" /></CardHeading>
-        {profile.about.map((paragraph, index) => <p class:list={{ 'about-lead': index === 0 }}>{paragraph}</p>)}
+        <div>
+          <CardHeading id="about-title" title="Sobre mí"><UserRound size={19} aria-hidden="true" /></CardHeading>
+          {profile.about.map((paragraph, index) => <p class:list={{ 'about-lead': index === 0 }}>{paragraph}</p>)}
+        </div>
+        <figure class="about-portrait">
+          <img src={`${base}/perfil/ariel-sobre-mi.webp`} alt="Ariel Baldeón en el gimnasio" width="440" height="595" loading="lazy" decoding="async" />
+        </figure>
       </section>
 
       <Projects />

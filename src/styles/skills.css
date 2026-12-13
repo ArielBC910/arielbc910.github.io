@@ -1,0 +1,94 @@
+.skill-explorer {
+  --star-one: var(--accent);
+  --star-two: var(--highlight);
+  --star-three: #af9ad8;
+  --star-four: #c4a56e;
+  --star-project: var(--text);
+}
+html[data-theme="light"] .skill-explorer,
+html[data-system-theme="light"]:not([data-theme]) .skill-explorer {
+  --star-three: #7354a2;
+  --star-four: #7e5d29;
+}
+.skill-explorer > p { margin-bottom: 11px; font-size: .9rem; }
+.skill-surface {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at center, var(--art), transparent 62%),
+    radial-gradient(circle, var(--orbit) .65px, transparent .8px) 0 0 / 24px 24px,
+    var(--surface);
+}
+.skill-filters, .skill-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; }
+.skill-filters button, .skill-tools button, .skill-detail :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  color: var(--text);
+  background: var(--surface-raised);
+  font-size: .78rem;
+  font-weight: 650;
+}
+.skill-tools button { min-height: 44px; min-width: 44px; }
+.skill-filters button:hover, .skill-tools button:hover, .skill-detail :is(button, a):hover { border-color: var(--accent); }
+.skill-filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.skill-filters i { width: 8px; aspect-ratio: 1; border-radius: 50%; background: var(--node-color, var(--accent)); }
+:is([data-kind="group-0"], [data-skill-filter="group-0"]) { --node-color: var(--star-one); }
+:is([data-kind="group-1"], [data-skill-filter="group-1"]) { --node-color: var(--star-two); }
+:is([data-kind="group-2"], [data-skill-filter="group-2"]) { --node-color: var(--star-three); }
+:is([data-kind="group-3"], [data-skill-filter="group-3"]) { --node-color: var(--star-four); }
+:is([data-kind="project"], [data-skill-filter="project"]) { --node-color: var(--star-project); }
+.skill-stage { width: 100%; height: clamp(320px, 43vw, 480px); touch-action: pan-y pinch-zoom; user-select: none; cursor: grab; }
+.skill-stage:focus-visible { outline-offset: -3px; }
+.skill-stage[data-dragging], .skill-stage[data-dragging] .skill-point { cursor: grabbing; }
+.skill-stage svg { display: block; width: 100%; height: 100%; }
+.skill-stage line { stroke: var(--orbit); stroke-opacity: .48; stroke-width: 1; }
+.skill-stage line.is-active { stroke: var(--accent); stroke-opacity: .9; stroke-width: 1.8; }
+.skill-stage .is-filtered { visibility: hidden; }
+.skill-point { cursor: pointer; }
+.skill-point.is-dim { opacity: .34; }
+.skill-point .skill-hit { fill: transparent; }
+.skill-point .skill-halo { fill: var(--node-color, var(--accent)); fill-opacity: .11; }
+.skill-point .skill-star { fill: var(--node-color, var(--accent)); }
+.skill-point.is-active .skill-halo { fill-opacity: .35; }
+.skill-point text {
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: 3px;
+  paint-order: stroke;
+  text-anchor: middle;
+  font: 600 12px var(--display);
+  pointer-events: none;
+}
+.skill-point[data-kind="project"] text { font-weight: 750; font-size: 12.5px; }
+.skill-point .skill-label-muted { display: none; }
+.skill-tools { justify-content: center; }
+.skill-inspector { display: grid; justify-items: start; gap: 6px; padding-block: 14px; }
+.skill-inspector label, .skill-index summary { font-weight: 700; font-size: .9rem; }
+.skill-inspector select {
+  width: min(100%, 390px);
+  min-height: 44px;
+  padding-inline: 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+}
+.skill-detail { width: 100%; padding: 11px 0 0; }
+.skill-detail p { margin-block: 3px 8px; font-size: .83rem; }
+.skill-detail ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-index summary { width: fit-content; cursor: pointer; color: var(--accent); }
+.skill-index .tech-group { margin-top: 12px; }
+@media (max-width: 540px) {
+  .skill-filters button { min-height: 44px; }
+  .skill-stage { height: 345px; }
+  .skill-tools { gap: 5px; }
+}

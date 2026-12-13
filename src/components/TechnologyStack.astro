@@ -6,8 +6,9 @@ import {
   siThymeleaf, siTypeorm, siTypescript, siVite, siCplusplus,
 } from 'simple-icons';
 import { confirmedTechnologies } from '../content';
-import { detectedTechnologies } from '../github';
+import { allProjects, detectedTechnologies, featuredProjects } from '../github';
 import CardHeading from './CardHeading.astro';
+import '../styles/skills.css';
 
 const iconByName: Record<string, { path: string }> = {
   'C++': siCplusplus, CSS: siCss3, Dart: siDart, Docker: siDocker, Dockerfile: siDocker, Flutter: siFlutter,
@@ -27,11 +28,61 @@ const techGroups = categories.map(category => ({ label: category.name, names: ca
 const categorized = new Set(techGroups.flatMap(group => group.names));
 const other = [...detected].filter(name => !categorized.has(name));
 if (other.length) techGroups.push({ label: 'Otras', names: other });
+const groups = [...techGroups.map((group, index) => ({ ...group, key: `group-${index}` })), { label: 'Confirmadas por mí', names: confirmedTechnologies.filter(name => !detected.has(name)), key: 'confirmed' }].filter(group => group.names.length);
+const projects = [...new Map([...featuredProjects, ...allProjects].map(project => [project.key, project])).values()].filter(project => project.technologies.length);
+const featuredNames = ['MiDia', 'Pomora', 'Huertos Medicinales Comunitarios', 'Último turno', 'EPN Event Manager', 'VAE_Auditor'];
+const graphProjects = featuredNames.flatMap(name => projects.find(project => project.name === name) ?? []);
+const normalize = (name: string) => name === 'Dockerfile' ? 'Docker' : name;
+const graph = [
+  ...groups.flatMap(group => group.names.map(name => ({
+    id: `skill:${name}`, label: name, kind: group.key, subtitle: group.label,
+    links: projects.filter(project => project.technologies.some(tech => normalize(tech) === name)).map(project => ({
+      label: project.name, href: project.repositoryUrl ?? '#proyectos',
+    })),
+  }))),
+  ...graphProjects.map(project => ({
+    id: `project:${project.key}`, label: project.name, kind: 'project', subtitle: 'Proyecto',
+    links: [{ label: project.repositoryUrl ? 'Ver repositorio' : 'Ver en proyectos', href: project.repositoryUrl ?? '#proyectos' }],
+    skills: project.technologies.map(tech => `skill:${normalize(tech)}`),
+  })),
+];
 ---
-{(detected.size || confirmedTechnologies.length) > 0 && <section class="card learning" aria-labelledby="stack-title">
+{groups.length > 0 && <section class="card learning" id="tecnologias" aria-labelledby="stack-title">
   <CardHeading id="stack-title" title="Tecnologías"><Code2 size={19} aria-hidden="true" /></CardHeading>
-  {detected.size > 0 && <p class="section-caption">Usadas en mis proyectos</p>}
-  {[...techGroups, { label: 'Confirmadas por mí', names: confirmedTechnologies }].filter(group => group.names.length > 0).map(group =>
+  <div class="skill-explorer" data-skill-graph={JSON.stringify(graph)} hidden>
+    <p id="skill-help">Arrastra para girar. Selecciona una estrella para ver sus conexiones.</p>
+    <div class="skill-surface">
+      <div class="skill-filters" role="group" aria-label="Filtrar constelación">
+        <button type="button" data-skill-filter="all" aria-pressed="true">Todas</button>
+        {[...groups, { key: 'project', label: 'Proyectos' }].map(group => <button type="button" data-skill-filter={group.key} aria-pressed="false"><i aria-hidden="true"></i>{group.label}</button>)}
+      </div>
+      <div class="skill-stage" tabindex="0" role="group" aria-label="Constelación de tecnologías" aria-describedby="skill-help skill-keys">
+        <span class="sr-only" id="skill-keys">Usa las flechas para girar, más o menos para acercarte y Inicio para restablecer.</span>
+        <svg aria-hidden="true"></svg>
+      </div>
+      <div class="skill-tools" role="group" aria-label="Mover constelación">
+        <button type="button" data-skill-action="left" aria-label="Girar a la izquierda">←</button>
+        <button type="button" data-skill-action="right" aria-label="Girar a la derecha">→</button>
+        <button type="button" data-skill-action="out" aria-label="Alejar">−</button>
+        <button type="button" data-skill-action="in" aria-label="Acercar">+</button>
+        <button type="button" data-skill-action="reset">Restablecer</button>
+      </div>
+    </div>
+    <div class="skill-inspector">
+      <label for="skill-choice">Explorar una estrella</label>
+      <select id="skill-choice">
+        <option value="">Selecciona una tecnología o un proyecto</option>
+        {groups.map(group => <optgroup label={group.label}>{group.names.map(name => <option value={`skill:${name}`}>{name}</option>)}</optgroup>)}
+        {graphProjects.length > 0 && <optgroup label="Proyectos">{graphProjects.map(project => <option value={`project:${project.key}`}>{project.name}</option>)}</optgroup>}
+      </select>
+      <div class="skill-detail" aria-live="polite" hidden>
+        <h3></h3><p></p><ul></ul>
+      </div>
+    </div>
+  </div>
+  <details class="skill-index" open>
+    <summary>Ver lista de tecnologías</summary>
+    {groups.map(group =>
     <div class="tech-group">
       <h3>{group.label}</h3>
       <ul class="tags">{group.names.map(name => <li>
@@ -42,4 +93,10 @@ if (other.length) techGroups.push({ label: 'Otras', names: other });
       </li>)}</ul>
     </div>
   )}
+  </details>
 </section>}
+<script>
+  import { mountSkills } from '../scripts/skills';
+  const explorer = document.querySelector<HTMLElement>('.skill-explorer');
+  if (explorer) mountSkills(explorer);
+</script>
