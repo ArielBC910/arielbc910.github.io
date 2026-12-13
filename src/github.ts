@@ -12,7 +12,9 @@ type ProjectOptions = {
   participation?: Evidence;
   image?: ProjectImage & { secondary?: ProjectImage };
   logo?: { path: string; alt: string };
+  repositoryUrl?: string;
   deployment?: string;
+  deploymentLabel?: string;
 };
 
 type Repository = {
@@ -85,7 +87,7 @@ function toProject(id: string): Project | undefined {
     description: options?.description ?? repo?.description ?? undefined,
     technologies: options?.technologies ?? languages.slice(0, 4).map(([language]) => language),
     participation: options?.participation ?? (ownership === 'shared' ? repo?.participation ?? undefined : undefined),
-    repositoryUrl: safeUrl(repo?.url),
+    repositoryUrl: safeUrl(options?.repositoryUrl ?? repo?.url),
     deployment: safeUrl(options?.deployment ?? repo?.homepage),
     ownership,
   };

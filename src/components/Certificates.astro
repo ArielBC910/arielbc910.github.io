@@ -1,0 +1,92 @@
+---
+import { Award } from '@lucide/astro';
+import CardHeading from './CardHeading.astro';
+import { certificates } from '../certificates';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="card certificates" id="certificados" aria-labelledby="certificates-title">
+  <CardHeading id="certificates-title" title="Certificados"><Award size={20} aria-hidden="true" /></CardHeading>
+  <ul class="certificate-grid" role="list">
+    {certificates.map(({ title, file, verificationUrl }, index) => {
+      const image = `${base}/certificados/${file}`;
+      return (
+        <li class:list={{ 'certificate-featured': index === 0 }} data-project-gallery="Certificado">
+          <a
+            class:list={['certificate-link', { 'certificate-badge': verificationUrl }]}
+            href={verificationUrl ?? image}
+            data-view-image={verificationUrl ? undefined : ''}
+            data-image-label={title}
+          >
+            <img src={image} alt="" loading="lazy" decoding="async" />
+            <span class="certificate-title">{title}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: clamp(174px, 19vw, 216px);
+    gap: clamp(8px, 1vw, 12px);
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .certificate-grid > li { grid-column: span 2; }
+  .certificate-grid > .certificate-featured { grid-column: span 4; grid-row: span 2; }
+  .certificate-grid > li:nth-child(n + 4) { grid-column: span 3; }
+  .certificate-link {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: clip;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    text-decoration: none;
+  }
+  .certificate-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .certificate-link img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: scale 280ms var(--ease);
+  }
+  .certificate-link:hover img { scale: 1.025; }
+  .certificate-badge { background: radial-gradient(ellipse at 50% 30%, var(--surface-raised), var(--surface)); }
+  .certificate-badge img { object-fit: contain; object-position: center; padding: 10px 16px 40px; }
+  .certificate-title {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 40px 14px 12px;
+    background: linear-gradient(transparent, #171613ed 62%, #171613);
+    color: #fbf3e2;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .certificate-featured .certificate-title { padding: 52px 18px 16px; font-size: clamp(1rem, 2vw, 1.4rem); }
+  @media (max-width: 760px) {
+    .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+    .certificate-grid > .certificate-featured { grid-column: span 2; grid-row: auto; aspect-ratio: 1.68; }
+    .certificate-grid > li:not(.certificate-featured) { grid-column: auto; min-height: clamp(155px, 27vw, 210px); }
+  }
+  @media (max-width: 420px) {
+    .certificate-grid { grid-template-columns: minmax(0, 1fr); }
+    .certificate-grid > .certificate-featured { grid-column: auto; }
+    .certificate-grid > li:not(.certificate-featured, :has(.certificate-badge)) { aspect-ratio: 1.68; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .certificate-link img { transition: none; }
+    .certificate-link:hover img { scale: 1; }
+  }
+</style>

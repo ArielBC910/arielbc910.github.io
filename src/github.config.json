@@ -1,7 +1,7 @@
 {
   "username": "ArielBC910",
-  "excluded": ["ArielBC910/Lab_Git_GitHub24A", "richardriverag/Lab_Git_GitHub24A", "ArielBC910/arielbc910.github.io"],
-  "featured": ["ArielBC910/MiDia", "MayerliChavez/GR06_1BT3_622_26B", "ArielBC910/proyecto_BDD_Arcam", "TheJhonatan144/huertosMedicinalesComunitarios", "ArielBC910/ultimo-turno-proyecto1b", "ArielBC910/huertos-medicinales-comunitarios"],
+  "excluded": ["ArielBC910/Lab_Git_GitHub24A", "richardriverag/Lab_Git_GitHub24A"],
+  "featured": ["ArielBC910/MiDia", "MayerliChavez/GR06_1BT3_622_26B", "ArielBC910/proyecto_BDD_Arcam", "TheJhonatan144/huertosMedicinalesComunitarios", "ArielBC910/ultimo-turno-proyecto1b", "ArielBC910/huertos-medicinales-comunitarios", "ArielBC910/arielbc910.github.io"],
   "collaborations": [
     "MayerliChavez/GR06_1BT3_622_26B",
     "TheJhonatan144/huertosMedicinalesComunitarios",
@@ -9,6 +9,18 @@
     "prem-avalox/VAE_Auditor"
   ],
   "projects": {
+    "ArielBC910/arielbc910.github.io": {
+      "name": "Portafolio personal",
+      "type": "personal",
+      "description": "Este sitio reúne mis proyectos, tecnologías y certificados en un solo lugar, con una constelación interactiva y un cierre espacial animado.",
+      "technologies": ["Astro", "TypeScript", "CSS"],
+      "repositoryUrl": "https://github.com/ArielBC910/arielbc910.github.io",
+      "deployment": "https://arielbc910.github.io/",
+      "deploymentLabel": "Ver sitio",
+      "image": {
+        "path": "proyectos/portafolio.webp", "alt": "Portada del portafolio de Ariel Baldeón en tonos carbón y crema", "label": "Portada"
+      }
+    },
     "ArielBC910/MiDia": {
       "name": "MiDia",
       "type": "personal",

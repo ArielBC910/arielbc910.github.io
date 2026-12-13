@@ -10,6 +10,7 @@ const monogram = project.name.split(/[\s_-]+/).filter(Boolean).slice(0, 2).map(w
 const assetUrl = (path: string) => `${base}/${path.replace(/^\//, '')}`;
 const images = project.image ? [project.image, ...(project.image.secondary ? [project.image.secondary] : [])] : [];
 const phoneGallery = featured && images.length > 1;
+const deploymentLabel = project.deploymentLabel ?? 'Abrir aplicación';
 ---
 <article class:list={['project-item', { featured }]} data-project-gallery={project.name}>
   {images.length > 0 ? (
@@ -38,7 +39,7 @@ const phoneGallery = featured && images.length > 1;
     {project.participation && <p class="project-participation"><strong>Mi aporte</strong> <a href={project.participation.url}>{project.participation.label}</a></p>}
     {(project.repositoryUrl || project.deployment) && <div class="project-links">
       {project.repositoryUrl && <a class="text-link" href={project.repositoryUrl} aria-label={`Repositorio de ${project.name}`}><BrandIcon name="github" /> Repositorio</a>}
-      {project.deployment && <a class="text-link" href={project.deployment} aria-label={`Abrir aplicación de ${project.name}`}>Abrir aplicación <ArrowUpRight size={15} aria-hidden="true" /></a>}
+      {project.deployment && <a class="text-link" href={project.deployment} aria-label={`${deploymentLabel} de ${project.name}`}>{deploymentLabel} <ArrowUpRight size={15} aria-hidden="true" /></a>}
     </div>}
   </div>
 </article>

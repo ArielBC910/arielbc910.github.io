@@ -12,6 +12,7 @@ import BrandIcon from '../components/BrandIcon.astro';
 import CardHeading from '../components/CardHeading.astro';
 import CopyButton from '../components/CopyButton.astro';
 import Projects from '../components/Projects.astro';
+import Certificates from '../components/Certificates.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import TechnologyStack from '../components/TechnologyStack.astro';
 import ShareDialog from '../components/ShareDialog.astro';
@@ -95,6 +96,7 @@ if (profile.spotifyPlaylistUrl) {
         <nav aria-label="Navegación principal">
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#proyectos">Proyectos</a>
+          <a href="#certificados">Certificados</a>
           <a href="#tecnologias">Tecnologías</a>
           <a href="#contacto">Contacto</a>
         </nav>
@@ -196,6 +198,8 @@ if (profile.spotifyPlaylistUrl) {
           </li>)}
         </ul>
       </section>
+
+      <Certificates />
 
       <section class="card interests" id="intereses" aria-labelledby="interests-title">
         <CardHeading id="interests-title" title="Fuera del código"><Sparkles size={19} aria-hidden="true" /></CardHeading>
