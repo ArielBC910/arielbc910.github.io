@@ -9,7 +9,7 @@ const stars = Array.from({ length: 58 }, (_, index) => ({
   delay: (index % 11) * 160,
 }));
 ---
-<section class="space-finale wrapper" id="espacio" aria-labelledby="space-title">
+<section class="space-finale" id="espacio" aria-labelledby="space-title">
   <div class="cosmos-sky" aria-hidden="true">
     <div class="cosmos-stars">
       {stars.map(star => <i style={`--x:${star.x}%;--y:${star.y}%;--size:${star.size}px;--wait:${star.delay}ms`}></i>)}
@@ -22,10 +22,12 @@ const stars = Array.from({ length: 58 }, (_, index) => ({
     <span class="cosmos-comet second"></span>
     <span class="cosmos-ship"><i></i></span>
   </div>
-  <div class="cosmos-content">
-    <p><Sparkles size={16} aria-hidden="true" /> El viaje continúa</p>
-    <h2 id="space-title" lang="la">Per aspera,<br /><em>ad astra.</em></h2>
-    <button class="cosmos-replay" type="button" hidden><Play size={15} aria-hidden="true" /> Repetir vuelo</button>
+  <div class="wrapper">
+    <div class="cosmos-content">
+      <p><Sparkles size={16} aria-hidden="true" /> El viaje continúa</p>
+      <h2 id="space-title" lang="la">Per aspera,<br /><em>ad astra.</em></h2>
+      <button class="cosmos-replay" type="button" hidden><Play size={15} aria-hidden="true" /> Repetir vuelo</button>
+    </div>
   </div>
 </section>
 <script>
