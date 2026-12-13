@@ -30,7 +30,7 @@ export const profile = {
   cv: null as { path: string } | null,
   spotifyPlaylistUrl: null as string | null,
   about: [
-    'Holaaa :D Soy Ariel y estudio Ingeniería de Software en la Escuela Politécnica Nacional en Ecuador. Me gusta crear apps que resuelvan problemas del día a día, de hecho, hora estoy trabajando en un proyecto personal llamado MiDia para organizar tareas, tiempo y finanzas en un solo lugar.',
+    'Holaaa :D Soy Ariel y estudio Ingeniería de Software en la Escuela Politécnica Nacional en Ecuador. Me gusta crear apps que resuelvan problemas del día a día, de hecho, ahora estoy trabajando en un proyecto personal llamado MiDia para organizar tareas, tiempo y finanzas en un solo lugar.',
     'Aquí reúno mis proyectos, lo que voy aprendiendo y los eventos en los que participo. Fuera del código, disfruto jugar baloncesto y con mi gata, leer libros sobre ciencia ficción, jugar videojuegos y pasar tiempo con mis seres queridos.',
     'A continuación podrán ver un poco más sobre mi:',
   ],
