@@ -29,10 +29,13 @@
 .portfolio-flow .links-heading { border: 0; padding: 0; margin-top: 20px; }
 .portfolio-flow .social-grid { width: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .portfolio-flow .profile-mail { width: auto; gap: 12px; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-actions .profile-linktree { background: var(--surface-raised); border-color: var(--border); color: var(--text); }
+.profile-actions .profile-linktree:hover { border-color: var(--accent-muted); }
 .portfolio-flow .about p { max-width: 66ch; }
 .portfolio-flow .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 225px); gap: clamp(20px, 5vw, 60px); align-items: center; }
 .about-portrait { overflow: hidden; border-radius: 14px; border: 1px solid var(--border); }
-.portfolio-flow .timeline, .portfolio-flow .interest-tags, .portfolio-flow .activity-header, .portfolio-flow .activity-stats, .portfolio-flow .github-calendar, .portfolio-flow .language-distribution, .portfolio-flow .recent-activity { max-width: 680px; }
+.portfolio-flow .timeline, .portfolio-flow .interest-tags, .portfolio-flow .activity-stats, .portfolio-flow .github-calendar, .portfolio-flow .language-distribution, .portfolio-flow .recent-activity { max-width: 680px; }
 .portfolio-flow .spotify > :is(.music-art, iframe) { max-width: 480px; }
 .portfolio-flow .orbit-map { min-height: 216px; background: radial-gradient(ellipse at 89% 67%, var(--art), transparent 58%); }
 .portfolio-flow .contact { padding-block: 26px; }

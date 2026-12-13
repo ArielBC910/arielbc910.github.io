@@ -8,7 +8,7 @@
       z-index: 6;
       display: block;
       height: 2px;
-      background: linear-gradient(90deg, var(--midia-teal), var(--accent), var(--highlight));
+      background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--highlight));
       transform-origin: left;
       pointer-events: none;
       animation: read-page auto linear both;

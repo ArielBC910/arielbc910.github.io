@@ -7,7 +7,7 @@ import '../styles/motion.css';
 import '../styles/portfolio-flow.css';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Copy, GraduationCap, Mail, MapPin, Moon, Share2, Sparkles, Sun, UserRound } from '@lucide/astro';
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpRight, Copy, GraduationCap, Mail, MapPin, Moon, Share2, Sparkles, Sun, UserRound } from '@lucide/astro';
 import BrandIcon from '../components/BrandIcon.astro';
 import CardHeading from '../components/CardHeading.astro';
 import CopyButton from '../components/CopyButton.astro';
@@ -27,7 +27,7 @@ const lastName = Array.from(profile.displayName.last + '.');
 const pageTitle = `${profile.name} · Espacio personal`;
 const description = 'Soy Ariel Baldeón, estudiante de Ingeniería de Software. Aquí comparto MiDia, mis proyectos de software y lo que disfruto fuera del código.';
 const socialImage = new URL('og-ariel.jpg', canonicalUrl).href;
-const socialImageAlt = 'Ariel Baldeón, monograma AB y la frase Per aspera, ad astra sobre un fondo turquesa.';
+const socialImageAlt = 'Ariel Baldeón, monograma AB y la frase Per aspera, ad astra en tonos carbón y crema.';
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -166,7 +166,10 @@ if (profile.spotifyPlaylistUrl) {
             </li>
           ))}
         </ul>
-        <a class="profile-mail" href="#contacto"><Mail size={17} aria-hidden="true" /> Contacto <ArrowDown size={15} aria-hidden="true" /></a>
+        <div class="profile-actions">
+          <a class="profile-mail" href="#contacto"><Mail size={17} aria-hidden="true" /> Contacto <ArrowDown size={15} aria-hidden="true" /></a>
+          <a class="profile-mail profile-linktree" href={profile.linktree}>Linktree <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </div>
       </section>
 
       <section class="card about" id="sobre-mi" aria-labelledby="about-title">
@@ -245,7 +248,7 @@ if (profile.spotifyPlaylistUrl) {
     </main>
 
     <SpaceFinale />
-    <footer class="footer wrapper"><span>{profile.name}</span><span><Sparkles size={14} aria-hidden="true" /><span lang="la">{profile.motto}</span></span></footer>
+    <footer class="footer wrapper"><span>{profile.name}</span><a href="#inicio"><ArrowUp size={14} aria-hidden="true" /> Volver arriba</a></footer>
     <ShareDialog />
     <p class="copy-status" role="status" aria-live="polite"></p>
     <script>

@@ -14,6 +14,7 @@ const github = `https://github.com/${githubConfig.username}`;
 const spotify = 'https://open.spotify.com/user/geuw27st3zfotkjt9wmljnudn';
 
 export const profile = {
+  linktree: 'https://linktr.ee/BaldeonAriel',
   name: 'Ariel Baldeón',
   displayName: { first: 'Ariel', last: 'Baldeón' },
   fullName: 'Ariel Geovanny Baldeon Cervantes',

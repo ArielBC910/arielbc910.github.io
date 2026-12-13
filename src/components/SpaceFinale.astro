@@ -1,5 +1,5 @@
 ---
-import { Play, Sparkles } from '@lucide/astro';
+import { Pause, Play, Sparkles } from '@lucide/astro';
 import '../styles/space-finale.css';
 
 const stars = Array.from({ length: 58 }, (_, index) => ({
@@ -26,32 +26,42 @@ const stars = Array.from({ length: 58 }, (_, index) => ({
     <div class="cosmos-content">
       <p><Sparkles size={16} aria-hidden="true" /> El viaje continúa</p>
       <h2 id="space-title" lang="la">Per aspera,<br /><em>ad astra.</em></h2>
-      <button class="cosmos-replay" type="button" hidden><Play size={15} aria-hidden="true" /> Repetir vuelo</button>
     </div>
   </div>
+  <button class="cosmos-control" type="button" hidden>
+    <Pause class="pause-symbol" size={15} aria-hidden="true" />
+    <Play class="play-symbol" size={15} aria-hidden="true" />
+    <span>Pausar animación</span>
+  </button>
 </section>
 <script>
   const scene = document.querySelector<HTMLElement>('.space-finale');
-  const replay = scene?.querySelector<HTMLButtonElement>('.cosmos-replay');
-  if (scene && replay) {
+  const control = scene?.querySelector<HTMLButtonElement>('.cosmos-control');
+  const label = control?.querySelector('span');
+  if (scene && control && label && 'IntersectionObserver' in window) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    function fly() {
-      if (reduce.matches) return;
-      scene!.classList.remove('is-flying');
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (!reduce.matches) scene!.classList.add('is-flying');
-      }));
-    }
-    replay.hidden = false;
-    replay.addEventListener('click', fly);
-    reduce.addEventListener('change', () => { if (reduce.matches) scene.classList.remove('is-flying'); });
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        observer.disconnect();
-        fly();
-      }, { threshold: .24 });
-      observer.observe(scene);
-    }
+    let inView = false;
+    let paused = false;
+
+    const sync = () => {
+      const active = inView && !document.hidden && !reduce.matches;
+      if (reduce.matches) scene.classList.remove('is-flying');
+      else if (active) scene.classList.add('is-flying');
+      scene.classList.toggle('is-paused', paused || !active);
+      scene.classList.toggle('is-user-paused', paused);
+      control.hidden = reduce.matches;
+      label.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+    };
+
+    control.addEventListener('click', () => {
+      paused = !paused;
+      sync();
+    });
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= .24;
+      sync();
+    }, { threshold: .24 }).observe(scene);
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', sync);
   }
 </script>
