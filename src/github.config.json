@@ -1,7 +1,7 @@
 {
   "username": "ArielBC910",
   "excluded": ["ArielBC910/Lab_Git_GitHub24A", "richardriverag/Lab_Git_GitHub24A"],
-  "featured": ["ArielBC910/MiDia", "MayerliChavez/GR06_1BT3_622_26B", "ArielBC910/proyecto_BDD_Arcam", "TheJhonatan144/huertosMedicinalesComunitarios", "ArielBC910/ultimo-turno-proyecto1b", "ArielBC910/huertos-medicinales-comunitarios", "ArielBC910/arielbc910.github.io"],
+  "featured": ["ArielBC910/MiDia", "MayerliChavez/GR06_1BT3_622_26B", "ArielBC910/proyecto_BDD_Arcam", "TheJhonatan144/huertosMedicinalesComunitarios", "ArielBC910/ultimo-turno-proyecto1b", "ArielBC910/suite-atacames", "ArielBC910/arielbc910.github.io"],
   "collaborations": [
     "MayerliChavez/GR06_1BT3_622_26B",
     "TheJhonatan144/huertosMedicinalesComunitarios",
@@ -72,12 +72,16 @@
         "secondary": { "path": "proyectos/allpana-mapa.webp", "alt": "Vista del mapa de Huertos Medicinales Comunitarios", "label": "Mapa" }
       }
     },
-    "ArielBC910/huertos-medicinales-comunitarios": {
-      "name": "Huertos Medicinales Comunitarios · prototipo",
-      "technologies": ["Java", "Spring Boot", "Thymeleaf", "PostgreSQL"],
+    "ArielBC910/suite-atacames": {
+      "name": "Suite Atacames",
+      "type": "personal",
+      "description": "Sitio oficial de un alojamiento frente al mar en Atacames, con galería de la suite, información para huéspedes y enlaces de reserva.",
+      "technologies": ["Next.js", "React", "TypeScript", "Cloudflare Workers"],
+      "repositoryUrl": "https://github.com/ArielBC910/suite-atacames",
+      "deployment": "https://hospedajeatacames.com/",
+      "deploymentLabel": "Ver sitio oficial",
       "image": {
-        "path": "proyectos/huertos.webp", "alt": "Portada del prototipo de Huertos Medicinales Comunitarios", "label": "Portada",
-        "secondary": { "path": "proyectos/huertos-mapa.webp", "alt": "Mapa con datos de demostración del prototipo de Huertos", "label": "Mapa" }
+        "path": "proyectos/suite-atacames.webp", "alt": "Atardecer sobre la playa y el malecón de Atacames", "label": "Vista de Atacames"
       }
     },
     "ArielBC910/ultimo-turno-proyecto1b": {
