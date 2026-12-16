@@ -1,5 +1,8 @@
 .space-finale {
-  --cosmos-cycle: 13s;
+  --ring-top: 58%;
+  --ring-left: 48%;
+  --ring-width: 56%;
+  --ring-height: 33%;
   position: relative;
   isolation: isolate;
   container-type: inline-size;
@@ -68,116 +71,104 @@
     radial-gradient(circle at 34% 21%, #fff0c9, #ad9873 27%, #665847 59%, #302923 77%);
   box-shadow: -10px -8px 45px #e7c9954d, inset 6px 4px 7px #fff1d26b;
 }
-.cosmos-ring {
+.cosmos-ring, .cosmos-trail {
   position: absolute;
-  top: 58%;
-  left: 48%;
-  width: 60%;
-  height: 33%;
+  top: var(--ring-top);
+  left: var(--ring-left);
+  width: var(--ring-width);
+  height: var(--ring-height);
+  rotate: -19deg;
+}
+.cosmos-ring {
   border-radius: 50%;
   border: 4px double #e8d1a065;
   box-shadow: inset 0 0 8px #c9ae8066, 0 0 12px #c9ae805e;
-  rotate: -19deg;
 }
 .ring-front { clip-path: inset(50% -18px -18px); }
-.cosmos-comet {
-  position: absolute;
-  top: 20%;
-  left: 76%;
-  width: 104px;
-  height: 2px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, transparent, #f7ddb3);
-  box-shadow: 1px 0 9px #e8c58e50;
+.cosmos-trail { overflow: visible; }
+.cosmos-trail path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dashoffset: 130;
+  vector-effect: non-scaling-stroke;
   opacity: 0;
 }
-.cosmos-comet.second { top: 38%; left: 83%; }
-.cosmos-ship {
-  position: absolute;
-  z-index: 2;
-  top: 77%;
-  left: -8%;
-  width: clamp(62px, 8.4cqw, 138px);
-  aspect-ratio: 4 / 1;
-  border-radius: 40% 100% 65% 45%;
-  background: linear-gradient(175deg, #fff6df, #ddc8a4 29%, #9f896a 48%, #53463b 65%, #302620 86%);
-  box-shadow: inset 0 -1px 1px #fcebc290, 0 5px 20px #18120da0;
-  opacity: 0;
-}
-.cosmos-ship::before {
-  position: absolute;
-  top: 47%;
-  left: 6%;
-  width: 72%;
-  height: 103%;
-  clip-path: polygon(0 8%, 100% 0, 58% 51%, 14% 100%, 28% 42%);
-  background: linear-gradient(155deg, #e9d6b6, #756350 37%, #57483c 72%);
-  content: "";
-}
-.cosmos-ship i {
-  position: absolute;
-  top: 16%;
-  right: 23%;
-  width: 29%;
-  height: 27%;
-  border-radius: 65% 86% 40% 35%;
-  background: linear-gradient(155deg, #ebd8ad, #504336 43%, #33271e);
-  box-shadow: 0 0 4px #fff0ce5c;
-}
-.cosmos-ship::after {
-  position: absolute;
-  right: 92%;
-  top: 49%;
-  width: 108%;
-  height: 20%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, transparent 9%, #e5bc80, #fff3d2);
-  box-shadow: 11px 0 14px #efd5a17a;
-  content: "";
-}
+.trail-halo { stroke: #f0b671; stroke-width: 7px; stroke-dasharray: 16 150; filter: blur(4px); }
+.trail-tail { stroke: #d8a162; stroke-width: 1.25px; stroke-dasharray: 14 150; }
+.trail-core { stroke: #fff0c9; stroke-width: 2.3px; stroke-dasharray: .35 150; }
 .cosmos-content { padding-block: 45px; max-width: min(75%, 640px); }
-.cosmos-content p { display: flex; gap: 8px; align-items: center; color: #f0dcb5; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 750; }
+.cosmos-message {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cosmos-morse, .morse-word, .morse-letter { display: flex; align-items: center; }
+.cosmos-morse { flex-wrap: wrap; column-gap: clamp(11px, 2vw, 20px); row-gap: 8px; margin-top: clamp(18px, 3vw, 33px); }
+.morse-word { gap: clamp(4px, .72vw, 8px); }
+.morse-letter { gap: clamp(2px, .42vw, 4px); }
+.morse-letter i {
+  display: block;
+  flex: 0 0 auto;
+  background: #ffe1a9;
+  box-shadow: 0 0 6px #edb16b80;
+  border-radius: 99px;
+  opacity: .58;
+}
+.morse-letter .morse-dot { width: 3px; height: 3px; rotate: 45deg; border-radius: 1px; }
+.morse-letter .morse-dash { width: clamp(6px, 1vw, 11px); height: 2px; }
 .cosmos-content h2 { margin-block: 10px 21px; color: #faf0dc; font: 700 clamp(2.8rem, 8vw, 7.5rem)/.85 var(--display); letter-spacing: -.075em; }
 .cosmos-content h2 em { color: #e7cca0; font-style: normal; }
 .cosmos-control { position: absolute; inset: auto auto clamp(17px, 4vw, 30px) max(14px, calc((100% - var(--frame)) / 2)); display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 5px 13px; border: 1px solid #d9ba8280; border-radius: 99px; background: #30291fe8; color: #fcf0d9; font-size: .8rem; font-weight: 700; }
+.cosmos-control[hidden] { display: none; }
 .cosmos-control:hover { border-color: #f7e4bb; }
 .cosmos-control:focus-visible { outline-color: #ffebbd; }
 .cosmos-control .play-symbol, .is-user-paused .pause-symbol { display: none; }
 .is-user-paused .play-symbol { display: block; }
-.is-flying .cosmos-comet { animation: cosmos-streak var(--cosmos-cycle) ease-in infinite both; }
-.is-flying .cosmos-comet.second { animation-delay: 2s; }
-.is-flying .cosmos-ship { animation: cosmos-launch var(--cosmos-cycle) cubic-bezier(.24,.53,.38,1) infinite both; }
-.is-flying .cosmos-content { animation: cosmos-title var(--cosmos-cycle) ease-in-out infinite both; }
-.is-flying .cosmos-stars i { animation: cosmos-glint 1.6s ease-in-out var(--wait) 2; }
-.is-flying.is-paused :is(.cosmos-comet, .cosmos-ship, .cosmos-content, .cosmos-stars i) { animation-play-state: paused; }
-.is-user-paused .cosmos-content { opacity: 1 !important; translate: none !important; }
-@keyframes cosmos-glint { 50% { opacity: .26; scale: .72; } }
-@keyframes cosmos-streak {
-  0%, 3% { opacity: 0; transform: rotate(-24deg) translateX(14cqw); }
-  6% { opacity: .9; }
-  16%, 100% { opacity: 0; transform: rotate(-24deg) translateX(-54cqw); }
+.is-flying .cosmos-trail path { animation: cosmos-orbit 3.4s linear 1 both; }
+.is-flying .trail-tail, .is-flying .trail-halo { animation-name: cosmos-orbit-tail; }
+.is-flying .cosmos-morse i { animation: cosmos-signal var(--twinkle) ease-in-out var(--phase) infinite; }
+.is-flying .cosmos-content h2 em { animation: cosmos-title 3.4s ease-out 1 both; }
+.is-flying.is-paused :is(.cosmos-trail path, .cosmos-morse i, .cosmos-content h2 em) { animation-play-state: paused; }
+.is-user-paused .cosmos-content h2 em { opacity: 1 !important; }
+@keyframes cosmos-signal {
+  0%, 100% { opacity: .37; scale: .88; }
+  50% { opacity: .91; scale: 1.19; }
 }
-@keyframes cosmos-launch {
-  0% { opacity: 0; transform: translate(0, 32px) rotate(-5deg) scale(.32); }
-  7% { opacity: 1; transform: translate(15cqw, 18px) rotate(-8deg) scale(.47); }
-  18% { transform: translate(51cqw, -30px) rotate(-12deg) scale(.83); }
-  29% { opacity: 1; transform: translate(77cqw, max(-150px, -13cqw)) rotate(-16deg) scale(1.7); }
-  36% { opacity: 1; transform: translate(101cqw, max(-238px, -34cqw)) rotate(-25deg) scale(1.17); }
-  45%, 100% { opacity: 0; transform: translate(129cqw, max(-410px, -62cqw)) rotate(-33deg) scale(.38); }
+@keyframes cosmos-orbit {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  8% { opacity: .95; }
+  80% { opacity: .88; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes cosmos-orbit-tail {
+  0% { stroke-dashoffset: 14; opacity: 0; }
+  10% { opacity: .85; }
+  78% { opacity: .64; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
 }
 @keyframes cosmos-title {
-  0%, 40% { opacity: 0; translate: 0 12px; }
-  55%, 86% { opacity: 1; translate: 0 0; }
-  98%, 100% { opacity: 0; translate: 0 -7px; }
+  0%, 64% { opacity: .65; }
+  88%, 100% { opacity: 1; }
 }
 @media (max-width: 640px) {
-  .space-finale { min-height: clamp(435px, 68svh, 570px); }
+  .space-finale {
+    --ring-top: 58%;
+    --ring-left: 13%;
+    --ring-width: 86%;
+    --ring-height: 25%;
+    align-items: flex-start;
+    min-height: clamp(470px, 75svh, 620px);
+  }
   .space-finale ~ .footer { padding-inline: 14px; }
-  .cosmos-content { max-width: 100%; }
+  .cosmos-content { padding-top: clamp(47px, 11vw, 74px); max-width: 100%; }
   .cosmos-planet { width: 76%; top: 45%; left: 49%; }
-  .cosmos-ring { top: 66%; left: 39%; width: 91%; height: 26%; }
+  .cosmos-ring, .cosmos-trail { top: 66%; left: 39%; width: 91%; height: 26%; }
   .cosmos-sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #18140f70, transparent 85%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cosmos-control { display: none; }
+  .is-flying :is(.cosmos-trail path, .cosmos-morse i, .cosmos-content h2 em) { animation: none; }
 }
