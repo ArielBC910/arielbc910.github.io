@@ -1,7 +1,14 @@
 ---
-import { Pause, Play, Sparkles } from '@lucide/astro';
+import { Pause, Play } from '@lucide/astro';
 import '../styles/space-finale.css';
 
+// Separate words and letters in the markup so the signal wraps only between words.
+const morse = [
+  ['--.', '.-.', '.-', '-.-.', '..', '.-', '...'],
+  ['.--.', '---', '.-.'],
+  ['...-', '.', '.-.'],
+];
+let signalIndex = 0;
 const stars = Array.from({ length: 58 }, (_, index) => ({
   x: ((index * 67 + index * index * 13) % 997) / 10,
   y: ((index * 131 + index * index * 31) % 941) / 10,
@@ -18,14 +25,32 @@ const stars = Array.from({ length: 58 }, (_, index) => ({
     <span class="cosmos-ring ring-back"></span>
     <span class="cosmos-planet"></span>
     <span class="cosmos-ring ring-front"></span>
-    <span class="cosmos-comet"></span>
-    <span class="cosmos-comet second"></span>
-    <span class="cosmos-ship"><i></i></span>
+    <svg class="cosmos-trail" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+      <path class="trail-halo" pathLength="100" d="M 2 150 A 498 148 0 0 0 998 150" />
+      <path class="trail-tail" pathLength="100" d="M 2 150 A 498 148 0 0 0 998 150" />
+      <path class="trail-core" pathLength="100" d="M 2 150 A 498 148 0 0 0 998 150" />
+    </svg>
   </div>
   <div class="wrapper">
     <div class="cosmos-content">
-      <p><Sparkles size={16} aria-hidden="true" /> El viaje continúa</p>
       <h2 id="space-title" lang="la">Per aspera,<br /><em>ad astra.</em></h2>
+      <p class="cosmos-message">Gracias por ver</p>
+      <div class="cosmos-morse" aria-hidden="true">
+        {morse.map(word => (
+          <span class="morse-word">
+            {word.map(letter => (
+              <span class="morse-letter">
+                {[...letter].map(mark => {
+                  const index = signalIndex++;
+                  const duration = 8 + ((index * 17) % 29) / 5;
+                  const phase = ((index * 61) % 139) / 10;
+                  return <i class:list={[mark === '-' ? 'morse-dash' : 'morse-dot']} style={`--twinkle:${duration}s;--phase:-${phase}s`}></i>;
+                })}
+              </span>
+            ))}
+          </span>
+        ))}
+      </div>
     </div>
   </div>
   <button class="cosmos-control" type="button" hidden>
@@ -45,8 +70,7 @@ const stars = Array.from({ length: 58 }, (_, index) => ({
 
     const sync = () => {
       const active = inView && !document.hidden && !reduce.matches;
-      if (reduce.matches) scene.classList.remove('is-flying');
-      else if (active) scene.classList.add('is-flying');
+      if (active) scene.classList.add('is-flying');
       scene.classList.toggle('is-paused', paused || !active);
       scene.classList.toggle('is-user-paused', paused);
       control.hidden = reduce.matches;
