@@ -43,6 +43,9 @@ const cvPath = cvFile && /\.pdf$/i.test(cvFile) && !cvFile.split('/').includes('
   existsSync(resolve('public', cvFile))
   ? `${base}/${cvFile.split('/').map(encodeURIComponent).join('/')}`
   : null;
+const featuredArtist = 'https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG';
+// Official Spotify Code for the artist URI, bundled so scanning works without a third-party image request.
+const featuredArtistCode = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQwIiBoZWlnaHQ9IjE2MCIgdmlld0JveD0iMCAwIDQwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgo8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzE3NTgzZiIvPgo8cmVjdCB4PSIxMDAuMDAiIHk9IjQ0LjUwIiB3aWR0aD0iNi43MSIgaGVpZ2h0PSIxMS4wMCIgcng9IjMuMzYiIHJ5PSIzLjM2IiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjExMi40MiIgeT0iNDQuNTAiIHdpZHRoPSI2LjcxIiBoZWlnaHQ9IjExLjAwIiByeD0iMy4zNiIgcnk9IjMuMzYiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMTI0Ljg0IiB5PSIyMy41MCIgd2lkdGg9IjYuNzEiIGhlaWdodD0iNTMuMDAiIHJ4PSIzLjM2IiByeT0iMy4zNiIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCB4PSIxMzcuMjciIHk9IjM3LjUwIiB3aWR0aD0iNi43MSIgaGVpZ2h0PSIyNS4wMCIgcng9IjMuMzYiIHJ5PSIzLjM2IiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjE0OS42OSIgeT0iMzcuNTAiIHdpZHRoPSI2LjcxIiBoZWlnaHQ9IjI1LjAwIiByeD0iMy4zNiIgcnk9IjMuMzYiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMTYyLjExIiB5PSIzMC41MCIgd2lkdGg9IjYuNzEiIGhlaWdodD0iMzkuMDAiIHJ4PSIzLjM2IiByeT0iMy4zNiIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCB4PSIxNzQuNTMiIHk9IjI3LjAwIiB3aWR0aD0iNi43MSIgaGVpZ2h0PSI0Ni4wMCIgcng9IjMuMzYiIHJ5PSIzLjM2IiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjE4Ni45NiIgeT0iMzQuMDAiIHdpZHRoPSI2LjcxIiBoZWlnaHQ9IjMyLjAwIiByeD0iMy4zNiIgcnk9IjMuMzYiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMTk5LjM4IiB5PSIyMC4wMCIgd2lkdGg9IjYuNzEiIGhlaWdodD0iNjAuMDAiIHJ4PSIzLjM2IiByeT0iMy4zNiIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCB4PSIyMTEuODAiIHk9IjIwLjAwIiB3aWR0aD0iNi43MSIgaGVpZ2h0PSI2MC4wMCIgcng9IjMuMzYiIHJ5PSIzLjM2IiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjIyNC4yMiIgeT0iMjAuMDAiIHdpZHRoPSI2LjcxIiBoZWlnaHQ9IjYwLjAwIiByeD0iMy4zNiIgcnk9IjMuMzYiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMjM2LjY0IiB5PSIyMC4wMCIgd2lkdGg9IjYuNzEiIGhlaWdodD0iNjAuMDAiIHJ4PSIzLjM2IiByeT0iMy4zNiIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCB4PSIyNDkuMDciIHk9IjI3LjAwIiB3aWR0aD0iNi43MSIgaGVpZ2h0PSI0Ni4wMCIgcng9IjMuMzYiIHJ5PSIzLjM2IiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjI2MS40OSIgeT0iMjAuMDAiIHdpZHRoPSI2LjcxIiBoZWlnaHQ9IjYwLjAwIiByeD0iMy4zNiIgcnk9IjMuMzYiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMjczLjkxIiB5PSIyMC4wMCIgd2lkdGg9IjYuNzEiIGhlaWdodD0iNjAuMDAiIHJ4PSIzLjM2IiByeT0iMy4zNiIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCB4PSIyODYuMzMiIHk9IjIzLjUwIiB3aWR0aD0iNi43MSIgaGVpZ2h0PSI1My4wMCIgcng9IjMuMzYiIHJ5PSIzLjM2IiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjI5OC43NiIgeT0iMzAuNTAiIHdpZHRoPSI2LjcxIiBoZWlnaHQ9IjM5LjAwIiByeD0iMy4zNiIgcnk9IjMuMzYiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMzExLjE4IiB5PSIzNC4wMCIgd2lkdGg9IjYuNzEiIGhlaWdodD0iMzIuMDAiIHJ4PSIzLjM2IiByeT0iMy4zNiIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCB4PSIzMjMuNjAiIHk9IjM3LjUwIiB3aWR0aD0iNi43MSIgaGVpZ2h0PSIyNS4wMCIgcng9IjMuMzYiIHJ5PSIzLjM2IiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjMzNi4wMiIgeT0iMjAuMDAiIHdpZHRoPSI2LjcxIiBoZWlnaHQ9IjYwLjAwIiByeD0iMy4zNiIgcnk9IjMuMzYiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgeD0iMzQ4LjQ0IiB5PSIyNy4wMCIgd2lkdGg9IjYuNzEiIGhlaWdodD0iNDYuMDAiIHJ4PSIzLjM2IiByeT0iMy4zNiIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCB4PSIzNjAuODciIHk9IjQxLjAwIiB3aWR0aD0iNi43MSIgaGVpZ2h0PSIxOC4wMCIgcng9IjMuMzYiIHJ5PSIzLjM2IiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjM3My4yOSIgeT0iNDQuNTAiIHdpZHRoPSI2LjcxIiBoZWlnaHQ9IjExLjAwIiByeD0iMy4zNiIgcnk9IjMuMzYiIGZpbGw9IiNmZmZmZmYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAsMjApIj48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMzEuMTg5NyAwLjAyNDA0MzJDMTQuNjM0NyAtMC42MzI5NDggMC42ODEwNDMgMTIuMjU0OSAwLjAyNDA1MiAyOC44MDk3Qy0wLjYzMzA3NSA0NS4zNjY1IDEyLjI1NTMgNTkuMzE5IDI4LjgxMDMgNTkuOTc2QzQ1LjM2NiA2MC42MzMgNTkuMzE4OCA0Ny43NDU4IDU5Ljk3NiAzMS4xODkzQzYwLjYzMyAxNC42MzQzIDQ3Ljc0NTMgMC42ODEwMDUgMzEuMTg5NyAwLjAyNDA0MzJaTTQzLjg1MzUgNDMuOTcyMkM0My40NzkzIDQ0LjYyOTIgNDIuNzUyNSA0NC45NTk1IDQyLjA0NjggNDQuODYwMkM0MS44MjkgNDQuODI5OCA0MS42MTM1IDQ0Ljc1ODIgNDEuNDEwNSA0NC42NDI3QzM3LjQ0NTUgNDIuMzg1NSAzMy4xMjQyIDQwLjkxNjUgMjguNTY2NyA0MC4yNzZDMjQuMDA5NSAzOS42MzU1IDE5LjQ1MDcgMzkuODU2NSAxNS4wMTY5IDQwLjkzMzVDMTQuMDU1NSA0MS4xNjY3IDEzLjA4NzEgNDAuNTc2OCAxMi44NTM2IDM5LjYxNTVDMTIuNjIwMiAzOC42NTQgMTMuMjEwMyAzNy42ODU3IDE0LjE3MTUgMzcuNDUyQzE5LjA0NzEgMzYuMjY4MiAyNC4wNTggMzYuMDI0NyAyOS4wNjU1IDM2LjcyODVDMzQuMDczIDM3LjQzMjIgMzguODIyOCAzOS4wNDc1IDQzLjE4MjggNDEuNTI5M0M0NC4wNDI1IDQyLjAxODcgNDQuMzQyOCA0My4xMTI1IDQzLjg1MzUgNDMuOTcyMlpNNDcuNzk2MiAzNi4wOTY3QzQ3LjE4NDIgMzcuMjI3NyA0NS43NzEgMzcuNjQ5NSA0NC42NDAzIDM3LjAzN0MzOS45OTk4IDM0LjUyNyAzNC45NzY3IDMyLjg3OSAyOS43MTA1IDMyLjEzOUMyNC40NDQzIDMxLjM5ODggMTkuMTYxNCAzMS41OTgyIDE0LjAwODcgMzIuNzMyQzEzLjcyOTggMzIuNzkzNSAxMy40NTE3IDMyLjgwMjIgMTMuMTg0NiAzMi43NjQ3QzEyLjI0ODcgMzIuNjMzIDExLjQ0OTIgMzEuOTM1NSAxMS4yMzQzIDMwLjk1ODVDMTAuOTU4IDI5LjcwMjUgMTEuNzUyIDI4LjQ2MDIgMTMuMDA4IDI4LjE4NEMxOC43MDM5IDI2LjkzMDUgMjQuNTQxNiAyNi43MDk3IDMwLjM1ODUgMjcuNTI3MkMzNi4xNzU4IDI4LjM0NDcgNDEuNzI2MiAzMC4xNjYzIDQ2Ljg1NTggMzIuOTQxQzQ3Ljk4NyAzMy41NTI3IDQ4LjQwOCAzNC45NjU3IDQ3Ljc5NjIgMzYuMDk2N1pNNTIuMTY2MyAyNy4yMTkyQzUxLjU5MDUgMjguMzI2MyA1MC4zOTM1IDI4LjkgNDkuMjI0NSAyOC43MzU4QzQ4LjkxMDUgMjguNjkxNSA0OC41OTg3IDI4LjU5NDIgNDguMzAxMiAyOC40Mzk4QzQyLjg5ODggMjUuNjMwNSAzNy4wNzk4IDIzLjc3MzEgMzEuMDA2IDIyLjkxOTVDMjQuOTMyNiAyMi4wNjU5IDE4LjgyNzEgMjIuMjQ3NCAxMi44NTkyIDIzLjQ1ODdDMTEuMzA3OCAyMy43NzMyIDkuNzk1MjggMjIuNzcxMiA5LjQ4MDU1IDIxLjIyMDFDOS4xNjU4MiAxOS42NjkgMTAuMTY3OSAxOC4xNTYzIDExLjcxOTEgMTcuODQxNEMxOC4zMjY2IDE2LjUwMDIgMjUuMDg0IDE2LjI5OTEgMzEuODAzOCAxNy4yNDM1QzM4LjUyMzggMTguMTg4IDQ0Ljk2NDIgMjAuMjQzOSA1MC45NDU3IDIzLjM1NDNDNTIuMzUgMjQuMDg0NiA1Mi44OTYzIDI1LjgxNSA1Mi4xNjYzIDI3LjIxOTJaIi8+PC9nPgo8L3N2Zz4=';
 let playlistEmbed: string | null = null;
 if (profile.spotifyPlaylistUrl) {
   try {
@@ -190,13 +193,14 @@ if (profile.spotifyPlaylistUrl) {
         <CardHeading id="spotify-title" title="Música pop"><BrandIcon name="spotify" /></CardHeading>
         <div class="activity-layout spotify-layout">
           <div class="spotify-main">
-            {playlistEmbed ? (
+            <div class="spotify-artist">
+              <a href={featuredArtist} class="spotify-artist-code" aria-label="Abrir el perfil de Olivia Rodrigo en Spotify">
+                <img src={featuredArtistCode} alt="Código de Spotify para Olivia Rodrigo" width="640" height="160" decoding="async" />
+              </a>
+              <p class="spotify-scan">Escanéalo desde Buscar en la app de Spotify o tócalo para abrir el perfil.</p>
+            </div>
+            {playlistEmbed && (
               <iframe title="Playlist de Ariel en Spotify" src={playlistEmbed} width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-            ) : (
-              <div class="music-art" aria-hidden="true">
-                <span class="vinyl"></span>
-                <div class="sound-bars">{[16, 27, 19, 33, 16, 29, 43, 32, 15, 20, 12].map((height, index) => <i style={`--bar:${height}px; --delay:${index * 35}ms`}></i>)}</div>
-              </div>
             )}
             <dl class="spotify-stats">
               <div><dt>Minutos escuchados</dt><dd>49.298</dd></div>
@@ -332,14 +336,25 @@ if (profile.spotifyPlaylistUrl) {
 </html>
 
 <style>
-  .spotify-main { width: 100%; max-width: 570px; min-width: 0; }
-  .spotify-layout { align-items: center; }
-  .spotify-wrapped { width: min(100%, 280px); justify-self: end; }
-  .spotify-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px 18px; margin: 22px 0 17px; }
-  .spotify-stats div { border-top: 1px solid var(--border); padding-top: 9px; }
+  #spotify { padding-block: clamp(23px, 3vw, 39px); }
+  .spotify-main { width: 100%; min-width: 0; }
+  .spotify .spotify-layout {
+    grid-template-columns: minmax(0, 510px) minmax(150px, 205px);
+    align-items: center;
+    justify-content: start;
+    gap: clamp(14px, 3.4vw, 38px);
+  }
+  .spotify-wrapped { width: 100%; justify-self: start; }
+  .spotify-artist-code { display: block; width: min(100%, 292px); border-radius: 8px; overflow: hidden; }
+  .spotify-artist-code img { display: block; width: 100%; height: auto; }
+  .spotify-scan { margin: 8px 0 0; color: var(--muted); font-size: .81rem; }
+  .spotify-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(121px, 1fr)); gap: 10px 14px; margin: 17px 0 12px; }
+  .spotify-stats div { border-top: 1px solid var(--border); padding-top: 8px; }
   .spotify-stats dt { color: var(--muted); font-size: .81rem; }
-  .spotify-stats dd { margin: 3px 0 0; color: var(--text); font-size: 1.1rem; font-weight: 700; }
-  @media (max-width: 700px) {
-    .spotify-wrapped { justify-self: start; width: min(85%, 280px); }
+  .spotify-stats dd { margin: 3px 0 0; color: var(--text); font-size: 1.05rem; font-weight: 700; }
+  .spotify-main iframe { margin-top: 12px; }
+  @media (max-width: 540px) {
+    .spotify .spotify-layout { grid-template-columns: 1fr; }
+    .spotify-wrapped { width: min(72%, 205px); }
   }
 </style>
