@@ -7,7 +7,7 @@ import '../styles/motion.css';
 import '../styles/portfolio-flow.css';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpRight, Copy, GraduationCap, Mail, MapPin, Moon, Share2, Sparkles, Sun, UserRound } from '@lucide/astro';
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpRight, Cat, Copy, GraduationCap, Mail, MapPin, Moon, Share2, Sparkles, Sun, UserRound } from '@lucide/astro';
 import BrandIcon from '../components/BrandIcon.astro';
 import CardHeading from '../components/CardHeading.astro';
 import CopyButton from '../components/CopyButton.astro';
@@ -189,32 +189,58 @@ if (profile.spotifyPlaylistUrl) {
         </figure>
       </section>
 
-      <section class="card spotify" id="spotify" aria-labelledby="spotify-title" data-project-gallery="Mi Spotify Wrapped">
-        <CardHeading id="spotify-title" title="Música pop"><BrandIcon name="spotify" /></CardHeading>
-        <div class="activity-layout spotify-layout">
-          <div class="spotify-main">
-            <div class="spotify-artist">
-              <a href={featuredArtist} class="spotify-artist-code" aria-label="Abrir el perfil de Olivia Rodrigo en Spotify">
-                <img src={featuredArtistCode} alt="Código de Spotify para Olivia Rodrigo" width="640" height="160" decoding="async" />
-              </a>
-              <p class="spotify-scan">Escanéalo desde Buscar en la app de Spotify o tócalo para abrir el perfil.</p>
-            </div>
-            {playlistEmbed && (
-              <iframe title="Playlist de Ariel en Spotify" src={playlistEmbed} width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-            )}
-            <dl class="spotify-stats">
-              <div><dt>Minutos escuchados</dt><dd>49.298</dd></div>
-              <div><dt>Artista más escuchada</dt><dd>Olivia Rodrigo</dd></div>
-              <div><dt>Género favorito</dt><dd>Pop urbano</dd></div>
-            </dl>
-            <a class="text-link" href={profile.spotify}>Mi perfil en Spotify <ArrowUpRight size={15} aria-hidden="true" /></a>
-          </div>
-          <a class="github-profile-visual spotify-wrapped" href={`${base}/perfil/spotify-wrapped-crema.webp`} data-view-image data-image-label="Mi Spotify Wrapped" aria-label="Ampliar mi Spotify Wrapped">
-            <img src={`${base}/perfil/spotify-wrapped-crema.webp`} alt="Mi Spotify Wrapped: 49.298 minutos escuchados, Olivia Rodrigo como artista principal, expectations como canción principal y pop urbano como género favorito." width="941" height="1672" loading="lazy" decoding="async" />
-            <span>Mi Spotify Wrapped <ArrowUpRight size={17} aria-hidden="true" /></span>
-          </a>
+      <section class="card interests" id="intereses" aria-labelledby="interests-title">
+        <CardHeading id="interests-title" title="Fuera del código"><Sparkles size={19} aria-hidden="true" /></CardHeading>
+        <ul class="tags interest-tags">
+          {interests.map(({ label, icon: Icon, mascot }) => (
+            <li class:list={{ 'interest-with-action': mascot }}>
+              {mascot ? (
+                <button class="interest-action" type="button" aria-expanded="false" aria-controls="mascota"><span><Icon size={17} aria-hidden="true" /></span>{label}</button>
+              ) : <><span><Icon size={17} aria-hidden="true" /></span>{label}</>}
+            </li>
+          ))}
+        </ul>
+        <div class="mascot-note" id="mascota" hidden>
+          <span class="mascot-sprite" style={`--mascot: url("${base}/proyectos/midia-mascota.webp")`} aria-hidden="true"></span>
+          <p>El gato de MiDia encontró un lugar entre las estrellas.</p>
         </div>
       </section>
+
+      <div class="card personal-pair">
+        <section class="spotify" id="spotify" aria-labelledby="spotify-title" data-project-gallery="Mi Spotify Wrapped">
+          <CardHeading id="spotify-title" title="Música pop"><BrandIcon name="spotify" /></CardHeading>
+          <div class="activity-layout spotify-layout">
+            <div class="spotify-main">
+              <div class="spotify-artist">
+                <a href={featuredArtist} class="spotify-artist-code" aria-label="Abrir el perfil de Olivia Rodrigo en Spotify">
+                  <img src={featuredArtistCode} alt="Código de Spotify para Olivia Rodrigo" width="640" height="160" decoding="async" />
+                </a>
+                <p class="spotify-scan">Escanéalo desde Buscar en la app de Spotify o tócalo para abrir el perfil.</p>
+              </div>
+              {playlistEmbed && (
+                <iframe title="Playlist de Ariel en Spotify" src={playlistEmbed} width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+              )}
+              <dl class="spotify-stats">
+                <div><dt>Minutos escuchados</dt><dd>49.298</dd></div>
+                <div><dt>Artista más escuchada</dt><dd>Olivia Rodrigo</dd></div>
+                <div><dt>Género favorito</dt><dd>Pop urbano</dd></div>
+              </dl>
+              <a class="text-link" href={profile.spotify}>Mi perfil en Spotify <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
+            <a class="github-profile-visual spotify-wrapped" href={`${base}/perfil/spotify-wrapped-crema.webp`} data-view-image data-image-label="Mi Spotify Wrapped" aria-label="Ampliar mi Spotify Wrapped">
+              <img src={`${base}/perfil/spotify-wrapped-crema.webp`} alt="Mi Spotify Wrapped: 49.298 minutos escuchados, Olivia Rodrigo como artista principal, expectations como canción principal y pop urbano como género favorito." width="941" height="1672" loading="lazy" decoding="async" />
+              <span>Mi Spotify Wrapped <ArrowUpRight size={17} aria-hidden="true" /></span>
+            </a>
+          </div>
+        </section>
+        <section class="quesita" id="quesita" aria-labelledby="quesita-title">
+          <CardHeading id="quesita-title" title="Quesita"><Cat size={19} aria-hidden="true" /></CardHeading>
+          <p>También tengo una gata gorda que se llama Quesita sjjsj, la amo con toda mi alma y es mi compañera incondicional 😼</p>
+          <figure class="quesita-photo">
+            <img src={`${base}/perfil/quesita.webp`} alt="Quesita, una gata naranja, mirando a la cámara" width="891" height="1581" loading="lazy" decoding="async" />
+          </figure>
+        </section>
+      </div>
 
       <Projects />
 
@@ -232,23 +258,6 @@ if (profile.spotifyPlaylistUrl) {
       </section>
 
       <Certificates />
-
-      <section class="card interests" id="intereses" aria-labelledby="interests-title">
-        <CardHeading id="interests-title" title="Fuera del código"><Sparkles size={19} aria-hidden="true" /></CardHeading>
-        <ul class="tags interest-tags">
-          {interests.map(({ label, icon: Icon, mascot }) => (
-            <li class:list={{ 'interest-with-action': mascot }}>
-              {mascot ? (
-                <button class="interest-action" type="button" aria-expanded="false" aria-controls="mascota"><span><Icon size={17} aria-hidden="true" /></span>{label}</button>
-              ) : <><span><Icon size={17} aria-hidden="true" /></span>{label}</>}
-            </li>
-          ))}
-        </ul>
-        <div class="mascot-note" id="mascota" hidden>
-          <span class="mascot-sprite" style={`--mascot: url("${base}/proyectos/midia-mascota.webp")`} aria-hidden="true"></span>
-          <p>El gato de MiDia encontró un lugar entre las estrellas.</p>
-        </div>
-      </section>
 
       <GitHubActivity />
       <TechnologyStack />
@@ -336,13 +345,43 @@ if (profile.spotifyPlaylistUrl) {
 </html>
 
 <style>
-  #spotify { padding-block: clamp(23px, 3vw, 39px); }
+  #intereses .interest-tags { display: flex; flex-wrap: wrap; max-width: none; width: 100%; }
+  .portfolio-flow > .personal-pair {
+    display: grid;
+    grid-template-areas: "spotify quesita";
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(25px, 4vw, 52px);
+    padding-block: clamp(26px, 4vw, 48px);
+  }
+  .personal-pair > section { min-width: 0; }
+  .quesita { grid-area: quesita; }
+  .quesita p { max-width: 48ch; margin: 0 0 15px; }
+  .quesita-photo {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1581 / 891;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface-raised);
+  }
+  .quesita-photo img {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: auto;
+    max-width: none;
+    height: 177.441%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    display: block;
+  }
   .spotify-main { width: 100%; min-width: 0; }
   .spotify .spotify-layout {
-    grid-template-columns: minmax(0, 510px) minmax(150px, 205px);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(125px, 175px);
+    align-items: start;
     justify-content: start;
-    gap: clamp(14px, 3.4vw, 38px);
+    gap: clamp(14px, 2.5vw, 28px);
   }
   .spotify-wrapped { width: 100%; justify-self: start; }
   .spotify-artist-code { display: block; width: min(100%, 292px); border-radius: 8px; overflow: hidden; }
@@ -353,7 +392,12 @@ if (profile.spotifyPlaylistUrl) {
   .spotify-stats dt { color: var(--muted); font-size: .81rem; }
   .spotify-stats dd { margin: 3px 0 0; color: var(--text); font-size: 1.05rem; font-weight: 700; }
   .spotify-main iframe { margin-top: 12px; }
-  @media (max-width: 540px) {
+  @media (max-width: 800px) {
+    .portfolio-flow > .personal-pair { grid-template-areas: "spotify" "quesita"; grid-template-columns: minmax(0, 1fr); }
+    .quesita { border-top: 1px solid var(--border); padding-top: 24px; }
+    .quesita-photo { max-width: 460px; }
+  }
+  @media (max-width: 460px) {
     .spotify .spotify-layout { grid-template-columns: 1fr; }
     .spotify-wrapped { width: min(72%, 205px); }
   }
