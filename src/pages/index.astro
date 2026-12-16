@@ -100,6 +100,7 @@ if (profile.spotifyPlaylistUrl) {
         <a class="wordmark" href="#inicio"><span class="wordmark-icon"><Sparkles size={17} aria-hidden="true" /></span>{profile.name}</a>
         <nav aria-label="Navegación principal">
           <a href="#sobre-mi">Sobre mí</a>
+          <a href="#curriculum">Currículum</a>
           <a href="#proyectos">Proyectos</a>
           <a href="#certificados">Certificados</a>
           <a href="#tecnologias">Tecnologías</a>
@@ -138,7 +139,7 @@ if (profile.spotifyPlaylistUrl) {
           <p class="eyebrow"><span></span> Mi espacio personal</p>
           <h1 id="nombre"><span class="sr-only">{profile.name}</span>
             <span class="hero-line" aria-hidden="true">{firstName.map((letter, index) => <span class="typed-letter" style={`--letter:${index}`}>{letter}</span>)}</span>
-            <em class="hero-line" aria-hidden="true">{lastName.map((letter, index) => <span class="typed-letter" style={`--letter:${index + firstName.length}`}>{letter}</span>)}</em>
+            <em class="hero-line" aria-hidden="true">{lastName.map((letter, index) => <span class:list={['typed-letter', { 'typed-final': index === lastName.length - 1 }]} style={`--letter:${index + firstName.length}`}>{letter}</span>)}</em>
           </h1>
           <p class="hero-role">{profile.role}</p>
           <div class="hero-actions">
@@ -174,8 +175,8 @@ if (profile.spotifyPlaylistUrl) {
           ))}
         </ul>
         <div class="profile-actions">
-          <a class="profile-mail" href="#contacto"><Mail size={17} aria-hidden="true" /> Contacto <ArrowDown size={15} aria-hidden="true" /></a>
           <a class="profile-mail profile-linktree" href={profile.linktree}>Linktree <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a class="profile-mail" href="#contacto"><Mail size={17} aria-hidden="true" /> Contacto <ArrowDown size={15} aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -362,6 +363,19 @@ if (profile.spotifyPlaylistUrl) {
 </html>
 
 <style>
+  .typed-letter.typed-final::after {
+    inset: .10em -.09em .06em auto;
+    width: clamp(2px, .034em, 3px);
+    border-radius: 2px;
+    animation: hero-caret-blink 1.2s step-end var(--type-at) infinite;
+  }
+  @keyframes hero-caret-blink {
+    0%, 100% { opacity: .95; }
+    58% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .typed-letter.typed-final::after { animation: none; opacity: .95; }
+  }
   #intereses .interest-tags { display: flex; flex-wrap: wrap; max-width: none; width: 100%; }
   .portfolio-flow > .personal-pair {
     display: grid;
