@@ -1,7 +1,7 @@
 .space-finale {
   --ring-top: 58%;
   --ring-left: 48%;
-  --ring-width: 56%;
+  --ring-width: 48%;
   --ring-height: 33%;
   position: relative;
   isolation: isolate;
@@ -17,12 +17,22 @@
 }
 .space-finale ~ .footer {
   width: 100%;
-  padding: 17px max(14px, calc((100% - var(--frame)) / 2)) 21px;
+  padding: clamp(24px, 4vw, 40px) max(14px, calc((100% - var(--frame)) / 2)) 23px;
+  flex-direction: column;
+  gap: 20px;
   border-top: 1px solid #50483b;
   color: #ccc0aa;
   background: #171613;
 }
 .space-finale ~ .footer svg { color: #f0dcb5; }
+.space-finale ~ .footer :is(.footer-main, .footer-bottom) {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px;
+}
+.space-finale ~ .footer strong { color: #faf0dc; font: 700 1.06rem var(--display); }
+.space-finale ~ .footer p { margin: 4px 0 0; }
+.space-finale ~ .footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.space-finale ~ .footer a { min-height: 44px; color: #f4dfb5; }
+.space-finale ~ .footer .footer-bottom { border-top: 1px solid #50483b; padding-top: 5px; font-size: .8rem; }
 .cosmos-sky {
   position: absolute;
   z-index: -1;
@@ -71,7 +81,7 @@
     radial-gradient(circle at 34% 21%, #fff0c9, #ad9873 27%, #665847 59%, #302923 77%);
   box-shadow: -10px -8px 45px #e7c9954d, inset 6px 4px 7px #fff1d26b;
 }
-.cosmos-ring, .cosmos-trail {
+.cosmos-ring, .cosmos-orbit {
   position: absolute;
   top: var(--ring-top);
   left: var(--ring-left);
@@ -85,17 +95,40 @@
   box-shadow: inset 0 0 8px #c9ae8066, 0 0 12px #c9ae805e;
 }
 .ring-front { clip-path: inset(50% -18px -18px); }
-.cosmos-trail { overflow: visible; }
-.cosmos-trail path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-dashoffset: 130;
-  vector-effect: non-scaling-stroke;
-  opacity: 0;
+.cosmos-orbit {
+  --orbit-duration: 12s;
+  --orbit-phase: -3.2s;
+  pointer-events: none;
 }
-.trail-halo { stroke: #f0b671; stroke-width: 7px; stroke-dasharray: 16 150; filter: blur(4px); }
-.trail-tail { stroke: #d8a162; stroke-width: 1.25px; stroke-dasharray: 14 150; }
-.trail-core { stroke: #fff0c9; stroke-width: 2.3px; stroke-dasharray: .35 150; }
+.orbit-star, .orbit-ember {
+  position: absolute;
+  left: 0;
+  top: 0;
+  offset-path: ellipse(49.5% 49% at 50% 50%);
+  offset-rotate: 0deg;
+  offset-distance: 25%;
+  animation: orbital-revolution var(--orbit-duration) linear var(--orbit-phase) infinite;
+}
+.orbit-star {
+  width: clamp(17px, 2vw, 26px);
+  line-height: 0;
+  color: #fff3d3;
+  filter: drop-shadow(0 0 4px #f7c782) drop-shadow(0 0 10px #e9ac5a);
+}
+.orbit-star svg { width: 100%; height: auto; display: block; }
+.orbit-ember {
+  background: #ffd59a;
+  border-radius: 50%;
+  width: var(--ember-size);
+  aspect-ratio: 1;
+  opacity: var(--light);
+  box-shadow: 0 0 6px #ffc474b3;
+  animation-delay: calc(var(--orbit-phase) + var(--lag));
+}
+@keyframes orbital-revolution {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
 .cosmos-content { padding-block: 45px; max-width: min(75%, 640px); }
 .cosmos-message {
   position: absolute;
@@ -121,54 +154,26 @@
 .morse-letter .morse-dash { width: clamp(6px, 1vw, 11px); height: 2px; }
 .cosmos-content h2 { margin-block: 10px 21px; color: #faf0dc; font: 700 clamp(2.8rem, 8vw, 7.5rem)/.85 var(--display); letter-spacing: -.075em; }
 .cosmos-content h2 em { color: #e7cca0; font-style: normal; }
-.cosmos-control { position: absolute; inset: auto auto clamp(17px, 4vw, 30px) max(14px, calc((100% - var(--frame)) / 2)); display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 5px 13px; border: 1px solid #d9ba8280; border-radius: 99px; background: #30291fe8; color: #fcf0d9; font-size: .8rem; font-weight: 700; }
-.cosmos-control[hidden] { display: none; }
-.cosmos-control:hover { border-color: #f7e4bb; }
-.cosmos-control:focus-visible { outline-color: #ffebbd; }
-.cosmos-control .play-symbol, .is-user-paused .pause-symbol { display: none; }
-.is-user-paused .play-symbol { display: block; }
-.is-flying .cosmos-trail path { animation: cosmos-orbit 3.4s linear 1 both; }
-.is-flying .trail-tail, .is-flying .trail-halo { animation-name: cosmos-orbit-tail; }
-.is-flying .cosmos-morse i { animation: cosmos-signal var(--twinkle) ease-in-out var(--phase) infinite; }
-.is-flying .cosmos-content h2 em { animation: cosmos-title 3.4s ease-out 1 both; }
-.is-flying.is-paused :is(.cosmos-trail path, .cosmos-morse i, .cosmos-content h2 em) { animation-play-state: paused; }
-.is-user-paused .cosmos-content h2 em { opacity: 1 !important; }
+.cosmos-morse i { animation: cosmos-signal var(--twinkle) ease-in-out var(--phase) infinite; }
 @keyframes cosmos-signal {
   0%, 100% { opacity: .37; scale: .88; }
   50% { opacity: .91; scale: 1.19; }
 }
-@keyframes cosmos-orbit {
-  0% { stroke-dashoffset: 0; opacity: 0; }
-  8% { opacity: .95; }
-  80% { opacity: .88; }
-  100% { stroke-dashoffset: -100; opacity: 0; }
-}
-@keyframes cosmos-orbit-tail {
-  0% { stroke-dashoffset: 14; opacity: 0; }
-  10% { opacity: .85; }
-  78% { opacity: .64; }
-  100% { stroke-dashoffset: -100; opacity: 0; }
-}
-@keyframes cosmos-title {
-  0%, 64% { opacity: .65; }
-  88%, 100% { opacity: 1; }
-}
 @media (max-width: 640px) {
   .space-finale {
-    --ring-top: 58%;
-    --ring-left: 13%;
-    --ring-width: 86%;
-    --ring-height: 25%;
+    --ring-top: 54%;
+    --ring-left: 33%;
+    --ring-width: 64%;
+    --ring-height: 23%;
     align-items: flex-start;
     min-height: clamp(470px, 75svh, 620px);
   }
   .space-finale ~ .footer { padding-inline: 14px; }
   .cosmos-content { padding-top: clamp(47px, 11vw, 74px); max-width: 100%; }
-  .cosmos-planet { width: 76%; top: 45%; left: 49%; }
-  .cosmos-ring, .cosmos-trail { top: 66%; left: 39%; width: 91%; height: 26%; }
+  .cosmos-planet { width: 60%; top: 41%; left: 40%; }
   .cosmos-sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #18140f70, transparent 85%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cosmos-control { display: none; }
-  .is-flying :is(.cosmos-trail path, .cosmos-morse i, .cosmos-content h2 em) { animation: none; }
+  .orbit-star, .orbit-ember, .cosmos-morse i { animation: none; }
+  .orbit-ember { display: none; }
 }
