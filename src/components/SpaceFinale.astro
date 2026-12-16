@@ -20,18 +20,20 @@ const stars = Array.from({ length: 58 }, (_, index) => ({
       {stars.map(star => <i style={`--x:${star.x}%;--y:${star.y}%;--size:${star.size}px`}></i>)}
     </div>
     <span class="cosmos-moon"></span>
-    <span class="cosmos-ring ring-back"></span>
-    <span class="cosmos-planet"></span>
-    <span class="cosmos-ring ring-front"></span>
-    <div class="cosmos-orbit">
-      {Array.from({ length: 7 }, (_, index) => (
-        <span class="orbit-ember" style={`--lag:${(index + 1) * .075}s;--ember-size:${5 - index * .52}px;--light:${.46 - index * .054}`}></span>
-      ))}
-      <span class="orbit-star">
-        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-          <path d="M12 0c1.9 8 4 10.1 12 12-8 1.9-10.1 4-12 12C10.1 16 8 13.9 0 12 8 10.1 10.1 8 12 0Z" fill="currentColor" />
-        </svg>
-      </span>
+    <div class="cosmos-system">
+      <span class="cosmos-ring ring-back"></span>
+      <span class="cosmos-planet"></span>
+      <span class="cosmos-ring ring-front"></span>
+      <div class="cosmos-orbit">
+        {Array.from({ length: 7 }, (_, index) => (
+          <span class="orbit-ember" style={`--lag:${(index + 1) * .075}s;--ember-size:${5 - index * .52}px;--light:${.46 - index * .054}`}></span>
+        ))}
+        <span class="orbit-star">
+          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+            <path d="M12 0c1.9 8 4 10.1 12 12-8 1.9-10.1 4-12 12C10.1 16 8 13.9 0 12 8 10.1 10.1 8 12 0Z" fill="currentColor" />
+          </svg>
+        </span>
+      </div>
     </div>
   </div>
   <div class="wrapper">
