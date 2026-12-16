@@ -83,6 +83,15 @@ export function mountSkills(root: HTMLElement) {
     const cosYaw = Math.cos(yaw);
     const sinPitch = Math.sin(pitch);
     const cosPitch = Math.cos(pitch);
+    const selection = byId.get(selected);
+    const related = new Set<string>();
+    if (selection) {
+      related.add(selection.id);
+      edges.forEach(({ from, to }) => {
+        if (from === selection) related.add(to.id);
+        if (to === selection) related.add(from.id);
+      });
+    }
     nodes.forEach(node => {
       const x = node.x * cosYaw - node.z * sinYaw;
       const z = node.x * sinYaw + node.z * cosYaw;
@@ -107,7 +116,7 @@ export function mountSkills(root: HTMLElement) {
       pointLayer.append(layers);
       depthOrder = order;
     }
-    // Center focus is independent of pointer hover and the inspector selection.
+    // An explicit selection takes priority over the automatic center focus.
     // Among points overlapping the central area, prioritize the one in front.
     const centerDistance = (node: (typeof nodes)[number]) =>
       (node.px - width / 2) ** 2 + (node.py - height / 2) ** 2;
@@ -115,20 +124,22 @@ export function mountSkills(root: HTMLElement) {
       !node.point.classList.contains('is-filtered'));
     const radius = Math.min(34, Math.max(18, 30 * scale));
     const centered = inFront.findLast(node => centerDistance(node) <= radius ** 2);
-    const focal = centered ?? inFront.reduce<(typeof nodes)[number] | undefined>((best, node) =>
+    const focal = selection ?? centered ?? inFront.reduce<(typeof nodes)[number] | undefined>((best, node) =>
       !best || centerDistance(node) <= centerDistance(best) ? node : best, undefined);
 
-    // Reserve the focal label first, then let nearer labels win actual overlaps.
+    // Reserve the focal label first, then its neighbors, then nearer labels.
     // Depth affects brightness only; it never hides a star or its name by itself.
     const labelBoxes: {left: number; right: number; top: number; bottom: number}[] = [];
-    const labelOrder = backToFront.slice().reverse();
+    const labelOrder = backToFront.slice().reverse().sort((a, b) =>
+      Number(related.has(b.id)) - Number(related.has(a.id)));
     if (focal) labelOrder.unshift(...labelOrder.splice(labelOrder.indexOf(focal), 1));
     for (const node of labelOrder) {
       const focused = node === focal;
       node.point.classList.toggle('is-active', focused);
       const depthRatio = Math.max(-1, Math.min(1, node.depth / 174));
+      const opacity = depthRatio < 0 ? .84 + depthRatio * .25 : .84 + depthRatio * .12;
       node.point.style.opacity = focused ? '1' : String(
-        depthRatio < 0 ? .84 + depthRatio * .25 : .84 + depthRatio * .12,
+        !selection ? opacity : related.has(node.id) ? Math.max(.88, opacity) : opacity * .53,
       );
       const halo = node.point.querySelector<SVGCircleElement>('.skill-halo');
       if (halo) halo.style.display = focused ? '' : 'none';
@@ -148,6 +159,9 @@ export function mountSkills(root: HTMLElement) {
       line.setAttribute('x2', String(to.px));
       line.setAttribute('y1', String(from.py));
       line.setAttribute('y2', String(to.py));
+      const linked = from === selection || to === selection;
+      line.classList.toggle('is-active', linked);
+      line.style.opacity = selection && !linked ? '.3' : '';
       line.classList.toggle('is-filtered', filter !== 'all' && from.kind !== filter && to.kind !== filter);
     });
   }
@@ -158,6 +172,7 @@ export function mountSkills(root: HTMLElement) {
 
   function select(id: string) {
     const node = byId.get(id);
+    if (node && filter !== 'all') setFilter('all');
     selected = id;
     choice!.value = id;
     detail!.hidden = !node;
@@ -197,11 +212,7 @@ export function mountSkills(root: HTMLElement) {
     else render();
   }
   filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.skillFilter ?? 'all')));
-  choice.addEventListener('change', () => {
-    const id = choice.value;
-    if (filter !== 'all') setFilter('all');
-    select(id);
-  });
+  choice.addEventListener('change', () => select(choice.value));
 
   function act(action: string) {
     switch (action) {
@@ -211,7 +222,10 @@ export function mountSkills(root: HTMLElement) {
       case 'down': pitch += .2; break;
       case 'in': zoom = Math.min(1.55, zoom + .16); break;
       case 'out': zoom = Math.max(.7, zoom - .16); break;
-      case 'reset': ({ yaw, pitch, zoom } = initial); break;
+      case 'reset':
+        ({ yaw, pitch, zoom } = initial);
+        if (selected) select('');
+        break;
     }
     render();
   }
@@ -258,7 +272,7 @@ export function mountSkills(root: HTMLElement) {
     render();
   });
   stage.addEventListener('pointerup', event => {
-    if (drag?.pointer === event.pointerId && !drag.moved && drag.id) {
+    if (drag?.pointer === event.pointerId && !drag.moved) {
       select(drag.id);
     }
   });
