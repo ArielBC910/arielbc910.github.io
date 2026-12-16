@@ -3,8 +3,6 @@
   isolation: isolate;
   container-type: inline-size;
   overflow: hidden;
-  display: flex;
-  align-items: center;
   min-height: clamp(470px, 68svh, 830px);
   margin-top: 22px;
   border-top: 1px solid #625645;
@@ -139,7 +137,15 @@
   0% { z-index: 3; }
   50%, 100% { z-index: 0; }
 }
-.cosmos-content { padding-block: 45px; max-width: min(75%, 640px); }
+/* Center the title and signal as one block within the upper half. */
+.space-finale > .wrapper {
+  position: absolute;
+  inset: 0 0 48%;
+  display: grid;
+  align-content: safe center;
+  padding-block: clamp(16px, 2.5vw, 32px);
+}
+.cosmos-content { max-width: min(75%, 640px); }
 .cosmos-message {
   position: absolute;
   width: 1px;
@@ -162,7 +168,7 @@
 }
 .morse-letter .morse-dot { width: 3px; height: 3px; rotate: 45deg; border-radius: 1px; }
 .morse-letter .morse-dash { width: clamp(6px, 1vw, 11px); height: 2px; }
-.cosmos-content h2 { margin-block: 10px 21px; color: #faf0dc; font: 700 clamp(2.8rem, 8vw, 7.5rem)/.85 var(--display); letter-spacing: -.075em; }
+.cosmos-content h2 { margin-block: 0; color: #faf0dc; font: 700 clamp(2.8rem, 8vw, 7.5rem)/.85 var(--display); letter-spacing: -.075em; }
 .cosmos-content h2 em { color: #e7cca0; font-style: normal; }
 .cosmos-morse i { animation: cosmos-signal var(--twinkle) ease-in-out var(--phase) infinite; }
 @keyframes cosmos-signal {
@@ -171,11 +177,10 @@
 }
 @media (max-width: 640px) {
   .space-finale {
-    align-items: flex-start;
     min-height: clamp(470px, 75svh, 620px);
   }
   .space-finale ~ .footer { padding-inline: 14px; }
-  .cosmos-content { padding-top: clamp(47px, 11vw, 74px); max-width: 100%; }
+  .cosmos-content { max-width: 100%; }
   .cosmos-system { width: min(66%, 370px); top: 64%; left: 70%; }
   .cosmos-sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #18140f70, transparent 85%); }
 }
