@@ -181,5 +181,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-star, .orbit-ember, .cosmos-morse i { animation: none; }
+  .orbit-star {
+    top: 96%;
+    left: 50%;
+    offset-path: none;
+    translate: -50% -50%;
+    rotate: calc(-1 * var(--ring-tilt));
+  }
   .orbit-ember { display: none; }
 }
