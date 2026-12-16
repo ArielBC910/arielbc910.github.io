@@ -8,11 +8,111 @@
 }
 .portfolio-flow > .hero::before { opacity: .18; }
 .portfolio-flow .hero-art { width: min(53%, 570px); right: 0; }
+.hero-stars {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  color: var(--accent);
+  mask-image: linear-gradient(90deg, #0007, #000a 38%, #000 68%);
+}
+.hero-star {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px color-mix(in srgb, currentColor 46%, transparent);
+  opacity: var(--light);
+}
+.hero-star:nth-child(9n + 1) {
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+}
+.hero-galaxy, .hero-black-hole, .hero-comet, .hero-satellite { position: absolute; }
+.hero-galaxy {
+  top: 19%;
+  left: 51%;
+  width: clamp(58px, 11vw, 145px);
+  aspect-ratio: 2.45;
+  translate: -50% -50%;
+  rotate: -28deg;
+  opacity: .62;
+  background:
+    radial-gradient(ellipse 22% 24% at 50% 50%, currentColor, transparent 95%),
+    radial-gradient(ellipse 46% 31% at 46% 37%, #bd9e7d91, transparent 96%),
+    radial-gradient(ellipse 45% 34% at 56% 63%, #ad919a85, transparent 94%);
+}
+.hero-galaxy::before, .hero-galaxy::after {
+  position: absolute;
+  inset: 13% 5%;
+  border: 1px solid transparent;
+  border-block-color: color-mix(in srgb, currentColor 42%, transparent);
+  border-radius: 50%;
+  rotate: 11deg;
+  content: "";
+}
+.hero-galaxy::after { inset: 24% 14%; rotate: -6deg; opacity: .65; }
+.hero-black-hole {
+  top: 79%;
+  left: 55%;
+  width: clamp(24px, 4.6vw, 56px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: -22deg;
+  background: radial-gradient(circle, #100d11 49%, #21161b 56%, transparent 66%);
+  border-radius: 50%;
+  opacity: .79;
+}
+.hero-black-hole::before, .hero-black-hole::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+}
+.hero-black-hole::before {
+  inset: -5% -4% 8%;
+  background: radial-gradient(ellipse closest-side, transparent 75%, #e7a670a3 86%, #a457374f 93%, transparent 100%);
+  mask-image: linear-gradient(#000, #0009 52%, transparent 76%);
+}
+.hero-black-hole::after {
+  inset: 31% -53%;
+  background: radial-gradient(ellipse closest-side, transparent 41%, #bc764938 49%, #f0b57a9e 68%, #d2845e55 81%, transparent 100%);
+  mask-image: linear-gradient(#0004 38%, #000 53%, #000c);
+}
+.hero-satellite {
+  top: 13%;
+  right: 6%;
+  width: clamp(17px, 2.5vw, 30px);
+  height: auto;
+  rotate: -18deg;
+  opacity: .57;
+  filter: drop-shadow(0 0 5px #d7b48160);
+}
+.hero-comet {
+  top: 22%;
+  left: 71%;
+  width: clamp(42px, 8vw, 95px);
+  height: 2px;
+  border-radius: 99px;
+  rotate: -24deg;
+  background: linear-gradient(90deg, currentColor, #ddae7770 21%, transparent 95%);
+  filter: drop-shadow(0 0 4px #f4c789);
+  opacity: .55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-comet { animation: hero-comet-pass 16s linear -1.8s infinite; }
+}
+@keyframes hero-comet-pass {
+  0%, 4% { translate: clamp(30px, 9vw, 130px) -26px; opacity: 0; }
+  10%, 18% { opacity: .74; }
+  27%, 100% { translate: clamp(-260px, -24vw, -90px) 90px; opacity: 0; }
+}
 .hero-portrait, .about-portrait { margin: 0; }
 @property --portrait-orbit-tilt {
   syntax: "<angle>";
   inherits: true;
-  initial-value: -32deg;
+  initial-value: -62deg;
 }
 @property --portrait-orbit-angle {
   syntax: "<angle>";
@@ -20,16 +120,12 @@
   initial-value: 90deg;
 }
 .hero-portrait {
-  --portrait-orbit-tilt: -32deg;
-  --portrait-orbit-inset: 25% -18%;
-  --portrait-orbit-stroke: color-mix(in srgb, var(--accent) 56%, transparent);
   position: absolute;
   z-index: 0;
   top: 50%;
   right: clamp(48px, 11vw, 164px);
   width: clamp(138px, 24vw, 268px);
   translate: var(--drift-x, 0px) calc(-50% + var(--drift-y, 0px));
-  rotate: var(--portrait-orbit-tilt);
   transition: translate 540ms var(--ease);
 }
 .hero-portrait img {
@@ -39,31 +135,45 @@
   border-radius: 46% 46% clamp(9px, 1.5vw, 18px) clamp(9px, 1.5vw, 18px);
   background: var(--surface);
   box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 12%, transparent);
-  rotate: calc(-1 * var(--portrait-orbit-tilt));
 }
 .hero-portrait img, .about-portrait img { display: block; width: 100%; height: auto; }
-.hero-portrait::before, .portrait-orbit {
+.portrait-orbit {
+  --portrait-orbit-tilt: -62deg;
+  --portrait-orbit-radius: 71%;
+  --portrait-orbit-rise: 27%;
+  --portrait-orbit-period: 6s;
+  --portrait-orbit-delay: -1s;
   position: absolute;
-  inset: var(--portrait-orbit-inset);
+  inset: 50% 0 auto;
+  margin-top: -50%;
+  aspect-ratio: 1;
   pointer-events: none;
 }
-.hero-portrait::before, .portrait-orbit::before, .portrait-orbit::after {
-  border: 1px solid var(--portrait-orbit-stroke);
+.portrait-orbit-ring {
+  position: absolute;
+  inset: calc(50% - var(--portrait-orbit-rise)) calc(50% - var(--portrait-orbit-radius));
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   border-radius: 50%;
-  content: "";
 }
-.hero-portrait::before { rotate: 68deg; opacity: .55; }
-.portrait-orbit::before, .portrait-orbit::after { position: absolute; inset: 0; }
-.portrait-orbit::before { clip-path: inset(0 0 50%); }
-.portrait-orbit::after { z-index: 2; clip-path: inset(50% 0 0); }
-.portrait-orbit .orbit-star, .portrait-orbit .orbit-ember { position: absolute; }
+.orbit-guide-one { rotate: -38deg; }
+.orbit-guide-two { rotate: 67deg; }
+.orbit-track {
+  rotate: var(--portrait-orbit-tilt);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.portrait-orbit :is(.orbit-star, .orbit-ember) {
+  --orbit-x: calc(var(--portrait-orbit-radius) * cos(var(--portrait-orbit-angle)));
+  --orbit-y: calc(var(--portrait-orbit-rise) * sin(var(--portrait-orbit-angle)));
+  --orbit-cos: cos(var(--portrait-orbit-tilt));
+  --orbit-sin: sin(var(--portrait-orbit-tilt));
+  position: absolute;
+  top: calc(50% + var(--orbit-x) * var(--orbit-sin) + var(--orbit-y) * var(--orbit-cos));
+  left: calc(50% + var(--orbit-x) * var(--orbit-cos) - var(--orbit-y) * var(--orbit-sin));
+  translate: -50% -50%;
+}
 .portrait-orbit .orbit-star {
   z-index: 3;
-  top: 100%;
-  left: 50%;
   width: clamp(13px, 2.2vw, 26px);
-  translate: -50% -50%;
-  rotate: calc(-1 * var(--portrait-orbit-tilt));
   line-height: 0;
   color: #fff3d3;
   filter: drop-shadow(0 0 2px #875524) drop-shadow(0 0 7px #efba6f);
@@ -80,21 +190,23 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (top: calc(50% + 50% * sin(90deg))) {
-    .hero-portrait { animation: portrait-orbit-tilt 24s ease-in-out infinite; }
+    .portrait-orbit {
+      animation: portrait-orbit-tilt calc(3 * var(--portrait-orbit-period)) ease-in-out var(--portrait-orbit-delay) infinite;
+    }
     .portrait-orbit :is(.orbit-star, .orbit-ember) {
       display: block;
-      top: calc(50% + 50% * sin(var(--portrait-orbit-angle)));
-      left: calc(50% + 50% * cos(var(--portrait-orbit-angle)));
-      translate: -50% -50%;
-      animation: portrait-orbit-travel 6s linear infinite, portrait-orbit-depth 6s step-end infinite;
-      animation-delay: calc(-1s + var(--lag, 0s));
+      animation:
+        portrait-orbit-travel var(--portrait-orbit-period) linear infinite,
+        portrait-orbit-depth var(--portrait-orbit-period) step-end infinite;
+      animation-delay: calc(var(--portrait-orbit-delay) + var(--lag, 0s));
     }
   }
 }
 @keyframes portrait-orbit-tilt {
-  0%, 100% { --portrait-orbit-tilt: -32deg; }
-  33% { --portrait-orbit-tilt: 36deg; }
-  67% { --portrait-orbit-tilt: -65deg; }
+  /* Change planes during the rear pass of each of the three laps. */
+  0%, 25%, 94.17%, 100% { --portrait-orbit-tilt: -62deg; }
+  27.5%, 58.33% { --portrait-orbit-tilt: 46deg; }
+  60.83%, 91.67% { --portrait-orbit-tilt: -12deg; }
 }
 @keyframes portrait-orbit-travel {
   0% { --portrait-orbit-angle: 0deg; scale: .93; }
@@ -133,7 +245,11 @@
   .portfolio-flow { padding-top: 4px; }
   .portfolio-flow > .hero { min-height: 350px; }
   .portfolio-flow .hero-art { width: 62%; right: -10%; }
-  .hero-portrait { --portrait-orbit-inset: 25% -10%; right: 5vw; top: 38%; width: clamp(76px, 27vw, 154px); }
+  .hero-galaxy { top: 9%; left: 57%; }
+  .hero-black-hole { top: 85%; left: 69%; }
+  .hero-satellite { top: 10%; right: 9%; }
+  .hero-portrait { right: max(22px, 6vw); top: 38%; width: clamp(76px, 27vw, 154px); }
+  .portrait-orbit { --portrait-orbit-radius: 69%; }
   .hero-portrait img { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent); }
   .portfolio-flow .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-flow .about { grid-template-columns: 1fr; }

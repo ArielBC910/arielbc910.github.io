@@ -84,15 +84,59 @@
     radial-gradient(circle at 34% 21%, #fff0c9, #ad9873 27%, #665847 59%, #302923 77%);
   box-shadow: -10px -8px 45px #e7c9954d, inset 6px 4px 7px #fff1d26b;
 }
-.cosmos-ring {
+.cosmos-ring, .cosmos-orbit {
   position: absolute;
   inset: 26% -29%;
+}
+.cosmos-ring {
   background: radial-gradient(ellipse closest-side,
     transparent 76%, #cdb28655 77% 81%, #ecd4a37d 83% 86%,
     transparent 87% 89%, #e8d1a070 90% 94%, #f2dcb093 96%, transparent 100%);
 }
 .ring-back { clip-path: inset(0 0 50%); }
 .ring-front { z-index: 2; clip-path: inset(50% 0 0); }
+.cosmos-orbit {
+  --orbit-duration: 12s;
+  --orbit-phase: -3.2s;
+  pointer-events: none;
+}
+.cosmos-orbit-star, .cosmos-orbit-ember {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  offset-path: ellipse(46% 46% at 50% 50%);
+  offset-rotate: calc(-1 * var(--ring-tilt));
+  offset-distance: 25%;
+  animation:
+    orbital-revolution var(--orbit-duration) linear infinite,
+    orbital-depth var(--orbit-duration) step-end infinite;
+  animation-delay: calc(var(--orbit-phase) + var(--lag, 0s));
+}
+.cosmos-orbit-star {
+  width: clamp(17px, 2vw, 26px);
+  line-height: 0;
+  color: #fff3d3;
+  filter: drop-shadow(0 0 4px #f7c782) drop-shadow(0 0 10px #e9ac5a);
+}
+.cosmos-orbit-star svg { width: 100%; height: auto; display: block; }
+.cosmos-orbit-ember {
+  background: #ffd59a;
+  border-radius: 50%;
+  width: var(--ember-size);
+  aspect-ratio: 1;
+  opacity: var(--light);
+  box-shadow: 0 0 6px #ffc474b3;
+}
+@keyframes orbital-revolution {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+/* The ellipse starts at the right edge and travels through the lower half first. */
+@keyframes orbital-depth {
+  0% { z-index: 3; }
+  50%, 100% { z-index: 0; }
+}
 /* Center the title and signal as one block within the upper half. */
 .space-finale > .wrapper {
   position: absolute;
@@ -141,5 +185,13 @@
   .cosmos-sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #18140f70, transparent 85%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cosmos-morse i { animation: none; }
+  .cosmos-orbit-star, .cosmos-orbit-ember, .cosmos-morse i { animation: none; }
+  .cosmos-orbit-star {
+    top: 96%;
+    left: 50%;
+    offset-path: none;
+    translate: -50% -50%;
+    rotate: calc(-1 * var(--ring-tilt));
+  }
+  .cosmos-orbit-ember { display: none; }
 }
