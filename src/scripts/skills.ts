@@ -73,7 +73,6 @@ export function mountSkills(root: HTMLElement) {
   let height = 0;
   let filter = 'all';
   let selected = '';
-  let hovered = '';
   let frame = 0;
   let depthOrder = "";
 
@@ -84,13 +83,6 @@ export function mountSkills(root: HTMLElement) {
     const cosYaw = Math.cos(yaw);
     const sinPitch = Math.sin(pitch);
     const cosPitch = Math.cos(pitch);
-    const active = hovered || selected;
-    const related = new Set<string>([active]);
-    edges.forEach(({ from, to }) => {
-      if (from.id === active) related.add(to.id);
-      if (to.id === active) related.add(from.id);
-    });
-
     nodes.forEach(node => {
       const x = node.x * cosYaw - node.z * sinYaw;
       const z = node.x * sinYaw + node.z * cosYaw;
@@ -103,8 +95,6 @@ export function mountSkills(root: HTMLElement) {
       const filtered = filter !== 'all' && node.kind !== filter &&
         !edges.some(({ from, to }) => (node === from && to.kind === filter) || (node === to && from.kind === filter));
       node.point.classList.toggle('is-filtered', filtered);
-      node.point.classList.toggle('is-dim', Boolean(active) && !related.has(node.id));
-      node.point.classList.toggle('is-active', node.id === active);
     });
 
     // Larger depth is closer to the viewer (it also makes perspective larger).
@@ -117,17 +107,24 @@ export function mountSkills(root: HTMLElement) {
       pointLayer.append(layers);
       depthOrder = order;
     }
-    const priority = (node: (typeof nodes)[number]) => node.depth + (node.id === active ? 1000 : 0);
-    const labels: { left: number; right: number; top: number; bottom: number }[] = [];
-    [...nodes].sort((a, b) => priority(b) - priority(a)).forEach(node => {
-      const half = (node.caption.textContent?.length ?? 0) * 3.4 * node.perspective;
-      const baseline = node.py + (node.kind === 'project' ? 23 : 19) * node.perspective;
-      const box = { left: node.px - half, right: node.px + half, top: baseline - 15, bottom: baseline + 4 };
-      const overlaps = labels.some(label => box.left < label.right && box.right > label.left && box.top < label.bottom && box.bottom > label.top);
-      const crowded = width < 540 && filter === 'all' && node.kind !== 'project' && node.depth < 35;
-      const show = !node.point.classList.contains('is-filtered') && !overlaps && (!crowded || related.has(node.id));
-      node.caption.classList.toggle('skill-label-muted', !show);
-      if (show) labels.push(box);
+    // Center focus is independent of pointer hover and the inspector selection.
+    // Among points overlapping the central area, prioritize the one in front.
+    const centerDistance = (node: (typeof nodes)[number]) =>
+      (node.px - width / 2) ** 2 + (node.py - height / 2) ** 2;
+    const inFront = backToFront.filter(node => node.depth > 0 &&
+      !node.point.classList.contains('is-filtered'));
+    const radius = Math.min(34, Math.max(18, 30 * scale));
+    const centered = inFront.findLast(node => centerDistance(node) <= radius ** 2);
+    const focal = centered ?? inFront.reduce<(typeof nodes)[number] | undefined>((best, node) =>
+      !best || centerDistance(node) <= centerDistance(best) ? node : best, undefined);
+
+    nodes.forEach(node => {
+      const focused = node === focal;
+      node.point.classList.toggle('is-active', focused);
+      node.point.classList.toggle('is-dim', !focused);
+      node.caption.classList.toggle('skill-label-muted', !focused);
+      const halo = node.point.querySelector<SVGCircleElement>('.skill-halo');
+      if (halo) halo.style.display = focused ? '' : 'none';
     });
 
     edges.forEach(({ from, to, line }) => {
@@ -136,7 +133,6 @@ export function mountSkills(root: HTMLElement) {
       line.setAttribute('y1', String(from.py));
       line.setAttribute('y2', String(to.py));
       line.classList.toggle('is-filtered', filter !== 'all' && from.kind !== filter && to.kind !== filter);
-      line.classList.toggle('is-active', Boolean(active) && (from.id === active || to.id === active));
     });
   }
 
@@ -180,7 +176,6 @@ export function mountSkills(root: HTMLElement) {
   const filters = root.querySelectorAll<HTMLButtonElement>('[data-skill-filter]');
   function setFilter(kind: string) {
     filter = kind;
-    hovered = '';
     filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.skillFilter === kind)));
     if (selected) select('');
     else render();
@@ -240,30 +235,20 @@ export function mountSkills(root: HTMLElement) {
       const y = event.clientY - drag.startY;
       if (!drag.moved && Math.hypot(x, y) < 5) return;
       drag.moved = true;
-      hovered = '';
       yaw = drag.yaw + x * .009;
       pitch = drag.pitch + y * .009;
       stage.dataset.dragging = '';
-    } else if (event.pointerType === 'mouse') {
-      const id = nodeAt(event);
-      if (id === hovered) return;
-      hovered = id;
     } else return;
     render();
   });
   stage.addEventListener('pointerup', event => {
     if (drag?.pointer === event.pointerId && !drag.moved && drag.id) {
-      hovered = '';
       select(drag.id);
     }
   });
   stage.addEventListener('lostpointercapture', () => {
     drag = undefined;
     delete stage.dataset.dragging;
-  });
-  stage.addEventListener('pointerleave', () => {
-    hovered = '';
-    render();
   });
 
   root.hidden = false;
