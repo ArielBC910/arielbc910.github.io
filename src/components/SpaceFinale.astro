@@ -1,5 +1,4 @@
 ---
-import { Pause, Play } from '@lucide/astro';
 import '../styles/space-finale.css';
 
 // Separate words and letters in the markup so the signal wraps only between words.
@@ -13,23 +12,27 @@ const stars = Array.from({ length: 58 }, (_, index) => ({
   x: ((index * 67 + index * index * 13) % 997) / 10,
   y: ((index * 131 + index * index * 31) % 941) / 10,
   size: index % 9 === 0 ? 3 : index % 3 === 0 ? 2 : 1,
-  delay: (index % 11) * 160,
 }));
 ---
 <section class="space-finale" id="espacio" aria-labelledby="space-title">
   <div class="cosmos-sky" aria-hidden="true">
     <div class="cosmos-stars">
-      {stars.map(star => <i style={`--x:${star.x}%;--y:${star.y}%;--size:${star.size}px;--wait:${star.delay}ms`}></i>)}
+      {stars.map(star => <i style={`--x:${star.x}%;--y:${star.y}%;--size:${star.size}px`}></i>)}
     </div>
     <span class="cosmos-moon"></span>
     <span class="cosmos-ring ring-back"></span>
     <span class="cosmos-planet"></span>
     <span class="cosmos-ring ring-front"></span>
-    <svg class="cosmos-trail" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
-      <path class="trail-halo" pathLength="100" d="M 2 150 A 498 148 0 0 0 998 150" />
-      <path class="trail-tail" pathLength="100" d="M 2 150 A 498 148 0 0 0 998 150" />
-      <path class="trail-core" pathLength="100" d="M 2 150 A 498 148 0 0 0 998 150" />
-    </svg>
+    <div class="cosmos-orbit">
+      {Array.from({ length: 7 }, (_, index) => (
+        <span class="orbit-ember" style={`--lag:${(index + 1) * .075}s;--ember-size:${5 - index * .52}px;--light:${.46 - index * .054}`}></span>
+      ))}
+      <span class="orbit-star">
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M12 0c1.9 8 4 10.1 12 12-8 1.9-10.1 4-12 12C10.1 16 8 13.9 0 12 8 10.1 10.1 8 12 0Z" fill="currentColor" />
+        </svg>
+      </span>
+    </div>
   </div>
   <div class="wrapper">
     <div class="cosmos-content">
@@ -53,39 +56,4 @@ const stars = Array.from({ length: 58 }, (_, index) => ({
       </div>
     </div>
   </div>
-  <button class="cosmos-control" type="button" hidden>
-    <Pause class="pause-symbol" size={15} aria-hidden="true" />
-    <Play class="play-symbol" size={15} aria-hidden="true" />
-    <span>Pausar animación</span>
-  </button>
 </section>
-<script>
-  const scene = document.querySelector<HTMLElement>('.space-finale');
-  const control = scene?.querySelector<HTMLButtonElement>('.cosmos-control');
-  const label = control?.querySelector('span');
-  if (scene && control && label && 'IntersectionObserver' in window) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    let inView = false;
-    let paused = false;
-
-    const sync = () => {
-      const active = inView && !document.hidden && !reduce.matches;
-      if (active) scene.classList.add('is-flying');
-      scene.classList.toggle('is-paused', paused || !active);
-      scene.classList.toggle('is-user-paused', paused);
-      control.hidden = reduce.matches;
-      label.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
-    };
-
-    control.addEventListener('click', () => {
-      paused = !paused;
-      sync();
-    });
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= .24;
-      sync();
-    }, { threshold: .24 }).observe(scene);
-    document.addEventListener('visibilitychange', sync);
-    reduce.addEventListener('change', sync);
-  }
-</script>
