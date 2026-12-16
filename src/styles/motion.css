@@ -50,9 +50,6 @@
   transition: transform 650ms var(--ease);
 }
 .orbital-core { animation: core-rise 1150ms var(--ease) backwards; }
-.orbit { animation: track-rise 1050ms var(--ease) 120ms backwards; }
-.orbit-two { animation-delay: 205ms; }
-.orbit-three { animation-delay: 290ms; }
 
 .hero::after, .orbit-map::after {
   position: absolute;
@@ -132,7 +129,6 @@
 @keyframes type-caret { 0%, 78% { opacity: .95; } 100% { opacity: 0; } }
 @keyframes letter-rise { from { opacity: 0; translate: 0 15px; } to { opacity: 1; translate: 0 0; } }
 @keyframes core-rise { from { opacity: .2; scale: .76; } to { opacity: 1; scale: 1; } }
-@keyframes track-rise { from { opacity: 0; translate: 0 10px; } }
 @keyframes map-rise { from { opacity: 0; scale: .74; } }
 
 @media (max-width: 640px) {

@@ -9,21 +9,105 @@
 .portfolio-flow > .hero::before { opacity: .18; }
 .portfolio-flow .hero-art { width: min(53%, 570px); right: 0; }
 .hero-portrait, .about-portrait { margin: 0; }
+@property --portrait-orbit-tilt {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: -32deg;
+}
+@property --portrait-orbit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 90deg;
+}
 .hero-portrait {
+  --portrait-orbit-tilt: -32deg;
+  --portrait-orbit-inset: 25% -18%;
+  --portrait-orbit-stroke: color-mix(in srgb, var(--accent) 56%, transparent);
   position: absolute;
   z-index: 0;
   top: 50%;
   right: clamp(48px, 11vw, 164px);
   width: clamp(138px, 24vw, 268px);
-  overflow: hidden;
-  border: 1px solid var(--orbit);
-  border-radius: 46% 46% 18px 18px;
-  background: var(--surface);
-  box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 12%, transparent);
   translate: var(--drift-x, 0px) calc(-50% + var(--drift-y, 0px));
+  rotate: var(--portrait-orbit-tilt);
   transition: translate 540ms var(--ease);
 }
+.hero-portrait img {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--orbit);
+  border-radius: 46% 46% clamp(9px, 1.5vw, 18px) clamp(9px, 1.5vw, 18px);
+  background: var(--surface);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 12%, transparent);
+  rotate: calc(-1 * var(--portrait-orbit-tilt));
+}
 .hero-portrait img, .about-portrait img { display: block; width: 100%; height: auto; }
+.hero-portrait::before, .portrait-orbit {
+  position: absolute;
+  inset: var(--portrait-orbit-inset);
+  pointer-events: none;
+}
+.hero-portrait::before, .portrait-orbit::before, .portrait-orbit::after {
+  border: 1px solid var(--portrait-orbit-stroke);
+  border-radius: 50%;
+  content: "";
+}
+.hero-portrait::before { rotate: 68deg; opacity: .55; }
+.portrait-orbit::before, .portrait-orbit::after { position: absolute; inset: 0; }
+.portrait-orbit::before { clip-path: inset(0 0 50%); }
+.portrait-orbit::after { z-index: 2; clip-path: inset(50% 0 0); }
+.portrait-orbit .orbit-star, .portrait-orbit .orbit-ember { position: absolute; }
+.portrait-orbit .orbit-star {
+  z-index: 3;
+  top: 100%;
+  left: 50%;
+  width: clamp(13px, 2.2vw, 26px);
+  translate: -50% -50%;
+  rotate: calc(-1 * var(--portrait-orbit-tilt));
+  line-height: 0;
+  color: #fff3d3;
+  filter: drop-shadow(0 0 2px #875524) drop-shadow(0 0 7px #efba6f);
+}
+.orbit-star svg { display: block; width: 100%; height: auto; }
+.portrait-orbit .orbit-ember {
+  display: none;
+  width: var(--ember-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: var(--light);
+  background: #ffd59a;
+  box-shadow: 0 0 6px #ffc474b3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (top: calc(50% + 50% * sin(90deg))) {
+    .hero-portrait { animation: portrait-orbit-tilt 24s ease-in-out infinite; }
+    .portrait-orbit :is(.orbit-star, .orbit-ember) {
+      display: block;
+      top: calc(50% + 50% * sin(var(--portrait-orbit-angle)));
+      left: calc(50% + 50% * cos(var(--portrait-orbit-angle)));
+      translate: -50% -50%;
+      animation: portrait-orbit-travel 6s linear infinite, portrait-orbit-depth 6s step-end infinite;
+      animation-delay: calc(-1s + var(--lag, 0s));
+    }
+  }
+}
+@keyframes portrait-orbit-tilt {
+  0%, 100% { --portrait-orbit-tilt: -32deg; }
+  33% { --portrait-orbit-tilt: 36deg; }
+  67% { --portrait-orbit-tilt: -65deg; }
+}
+@keyframes portrait-orbit-travel {
+  0% { --portrait-orbit-angle: 0deg; scale: .93; }
+  25% { scale: 1.13; }
+  50% { scale: .93; }
+  75% { scale: .7; }
+  100% { --portrait-orbit-angle: 360deg; scale: .93; }
+}
+/* The star and each ember travel through the lower half first. */
+@keyframes portrait-orbit-depth {
+  0% { z-index: 3; }
+  50%, 100% { z-index: 0; }
+}
 .portfolio-flow .card-heading { font-size: clamp(1.45rem, 3vw, 2.15rem); letter-spacing: -.045em; }
 .portfolio-flow .profile { align-items: start; }
 .portfolio-flow .links-heading { border: 0; padding: 0; margin-top: 20px; }
@@ -49,7 +133,8 @@
   .portfolio-flow { padding-top: 4px; }
   .portfolio-flow > .hero { min-height: 350px; }
   .portfolio-flow .hero-art { width: 62%; right: -10%; }
-  .hero-portrait { right: 4px; top: 38%; width: clamp(76px, 27vw, 154px); border-radius: 45% 45% 9px 9px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent); }
+  .hero-portrait { --portrait-orbit-inset: 25% -10%; right: 5vw; top: 38%; width: clamp(76px, 27vw, 154px); }
+  .hero-portrait img { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent); }
   .portfolio-flow .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-flow .about { grid-template-columns: 1fr; }
   .about-portrait { width: min(56%, 205px); }

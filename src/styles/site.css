@@ -173,16 +173,6 @@ nav a:hover, .email-row a:hover { color: var(--accent); }
   color: var(--accent);
   pointer-events: none;
 }
-.orbit {
-  position: absolute;
-  inset: 12% 5%;
-  border: 1px solid var(--orbit);
-  border-radius: 50%;
-  rotate: -27deg;
-  scale: 1 .64;
-}
-.orbit-two { inset: 17% 11%; rotate: 36deg; scale: 1 .64; }
-.orbit-three { inset: 8% 1%; border-style: dashed; scale: 1 .66; opacity: .65; }
 .orbital-core {
   display: grid;
   place-items: center;
@@ -196,12 +186,10 @@ nav a:hover, .email-row a:hover { color: var(--accent); }
   box-shadow: inset 0 0 24px color-mix(in srgb, var(--accent) 10%, transparent);
   transition: color 340ms var(--ease);
 }
-.star, .orbit-node { position: absolute; }
+.star { position: absolute; }
 .star-one { top: 21%; right: 23%; font-size: 1.25rem; }
 .star-two { top: 69%; left: 21%; font-size: 1.55rem; color: var(--accent-muted); }
 .star-three { top: 18%; left: 24%; font-size: .65rem; opacity: .75; }
-.orbit-node { top: 60%; right: 15%; background: currentColor; width: 7px; height: 7px; border-radius: 50%; }
-.orbit-node.second { top: 38%; left: 13%; width: 5px; height: 5px; }
 .constellation { position: absolute; inset: 0; display: grid; place-items: center; color: var(--highlight); opacity: 0; }
 .constellation svg { width: 92%; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--highlight) 48%, transparent)); }
 .constellation path { stroke: currentColor; stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; }

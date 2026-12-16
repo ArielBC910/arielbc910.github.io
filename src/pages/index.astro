@@ -121,9 +121,7 @@ if (profile.spotifyPlaylistUrl) {
     <main class="portfolio-flow wrapper" id="inicio">
       <section class="card hero" aria-labelledby="nombre">
         <div class="hero-art" aria-hidden="true">
-          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>
           <span class="orbital-core">✦</span><span class="star star-one">✦</span><span class="star star-two">✧</span><span class="star star-three">✦</span>
-          <span class="orbit-node"></span><span class="orbit-node second"></span>
           <span class="constellation">
             <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
               <path pathLength="1" d="m37 157 38-45 38 19 52-69 40-17" />
@@ -134,6 +132,16 @@ if (profile.spotifyPlaylistUrl) {
         </div>
         <figure class="hero-portrait">
           <img src={`${base}/perfil/ariel-portada.webp`} alt="Autorretrato de Ariel Baldeón frente a un espejo" width="570" height="691" fetchpriority="high" decoding="async" />
+          <div class="portrait-orbit" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, index) => (
+              <span class="orbit-ember" style={`--lag:${(index + 1) * .045}s;--ember-size:${5 - index * .52}px;--light:${.46 - index * .054}`}></span>
+            ))}
+            <span class="orbit-star">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M12 0c1.9 8 4 10.1 12 12-8 1.9-10.1 4-12 12C10.1 16 8 13.9 0 12 8 10.1 10.1 8 12 0Z" fill="currentColor" />
+              </svg>
+            </span>
+          </div>
         </figure>
         <div class="hero-content">
           <p class="eyebrow"><span></span> Mi espacio personal</p>
