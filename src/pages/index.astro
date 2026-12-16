@@ -280,7 +280,24 @@ if (profile.spotifyPlaylistUrl) {
     </main>
 
     <SpaceFinale />
-    <footer class="footer wrapper"><span>{profile.name}</span><a href="#inicio"><ArrowUp size={14} aria-hidden="true" /> Volver arriba</a></footer>
+    <footer class="footer wrapper">
+      <div class="footer-main">
+        <div>
+          <strong>{profile.name}</strong>
+          <p>Portafolio personal · Ingeniería de Software</p>
+        </div>
+        <nav aria-label="Enlaces del pie de página">
+          <a href="#proyectos">Proyectos</a>
+          <a href="#curriculum">Currículum</a>
+          <a href="#contacto">Contacto</a>
+          <a href="https://github.com/ArielBC910">GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© {new Date().getUTCFullYear()} {profile.name}. Todos los derechos reservados.</p>
+        <a href="#inicio"><ArrowUp size={14} aria-hidden="true" /> Volver arriba</a>
+      </div>
+    </footer>
     <ShareDialog />
     <p class="copy-status" role="status" aria-live="polite"></p>
     <script>
