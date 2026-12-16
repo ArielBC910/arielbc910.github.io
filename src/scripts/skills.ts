@@ -118,14 +118,30 @@ export function mountSkills(root: HTMLElement) {
     const focal = centered ?? inFront.reduce<(typeof nodes)[number] | undefined>((best, node) =>
       !best || centerDistance(node) <= centerDistance(best) ? node : best, undefined);
 
-    nodes.forEach(node => {
+    // Reserve the focal label first, then let nearer labels win actual overlaps.
+    // Depth affects brightness only; it never hides a star or its name by itself.
+    const labelBoxes: {left: number; right: number; top: number; bottom: number}[] = [];
+    const labelOrder = backToFront.slice().reverse();
+    if (focal) labelOrder.unshift(...labelOrder.splice(labelOrder.indexOf(focal), 1));
+    for (const node of labelOrder) {
       const focused = node === focal;
       node.point.classList.toggle('is-active', focused);
-      node.point.classList.toggle('is-dim', !focused);
-      node.caption.classList.toggle('skill-label-muted', !focused);
+      const depthRatio = Math.max(-1, Math.min(1, node.depth / 174));
+      node.point.style.opacity = focused ? '1' : String(
+        depthRatio < 0 ? .84 + depthRatio * .25 : .84 + depthRatio * .12,
+      );
       const halo = node.point.querySelector<SVGCircleElement>('.skill-halo');
       if (halo) halo.style.display = focused ? '' : 'none';
-    });
+
+      const half = (node.caption.textContent?.length ?? 0) * 3.25 * node.perspective;
+      const baseline = node.py + (node.kind === 'project' ? 23 : 19) * node.perspective;
+      const box = { left: node.px - half, right: node.px + half, top: baseline - 14, bottom: baseline + 4 };
+      const overlaps = labelBoxes.some(other => box.left < other.right && box.right > other.left &&
+        box.top < other.bottom && box.bottom > other.top);
+      const show = !node.point.classList.contains('is-filtered') && !overlaps;
+      node.caption.classList.toggle('skill-label-muted', !show);
+      if (show) labelBoxes.push(box);
+    }
 
     edges.forEach(({ from, to, line }) => {
       line.setAttribute('x1', String(from.px));
