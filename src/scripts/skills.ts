@@ -49,6 +49,7 @@ export function mountSkills(root: HTMLElement) {
     star.setAttribute('r', project ? '7' : '5');
     star.classList.add('skill-star');
     caption.setAttribute('y', project ? '23' : '19');
+    caption.setAttribute('pointer-events', 'none');
     caption.textContent = node.label === 'Huertos Medicinales Comunitarios' ? 'Huertos Medicinales' : node.label;
     point.append(hit, halo, star, caption);
     return { ...node, point, caption, x: Math.cos(angle) * ring * radius, y: y * radius, z: Math.sin(angle) * ring * radius, px: 0, py: 0, depth: 0, perspective: 1 };
@@ -61,7 +62,10 @@ export function mountSkills(root: HTMLElement) {
     svg.append(line);
     return [{ from, to, line }];
   }));
-  nodes.forEach(({ point }) => svg.append(point));
+  const pointLayer = svgElement('g');
+  pointLayer.dataset.layer = 'skill-points';
+  svg.append(pointLayer);
+  nodes.forEach(({ point }) => pointLayer.append(point));
 
   const initial = { yaw: -.30, pitch: .18, zoom: 1 };
   let { yaw, pitch, zoom } = initial;
@@ -71,6 +75,7 @@ export function mountSkills(root: HTMLElement) {
   let selected = '';
   let hovered = '';
   let frame = 0;
+  let depthOrder = "";
 
   function paint() {
     frame = 0;
@@ -102,8 +107,17 @@ export function mountSkills(root: HTMLElement) {
       node.point.classList.toggle('is-active', node.id === active);
     });
 
-    const priority = (node: (typeof nodes)[number]) =>
-      (node.id === active ? 1000 : 0) + (related.has(node.id) ? 400 : 0) + (node.kind === 'project' ? 120 : 0) + node.depth;
+    // Larger depth is closer to the viewer (it also makes perspective larger).
+    // SVG paints later siblings on top and sends pointer events to them first.
+    const backToFront = [...nodes].sort((a, b) => a.depth - b.depth || a.id.localeCompare(b.id));
+    const order = backToFront.map(node => node.id).join('|');
+    if (order !== depthOrder) {
+      const layers = document.createDocumentFragment();
+      backToFront.forEach(({ point }) => layers.append(point));
+      pointLayer.append(layers);
+      depthOrder = order;
+    }
+    const priority = (node: (typeof nodes)[number]) => node.depth + (node.id === active ? 1000 : 0);
     const labels: { left: number; right: number; top: number; bottom: number }[] = [];
     [...nodes].sort((a, b) => priority(b) - priority(a)).forEach(node => {
       const half = (node.caption.textContent?.length ?? 0) * 3.4 * node.perspective;
@@ -202,7 +216,17 @@ export function mountSkills(root: HTMLElement) {
   });
 
   function nodeAt(event: PointerEvent) {
-    return (event.target instanceof Element ? event.target.closest<SVGGElement>('[data-node]')?.dataset.node : '') ?? '';
+    const bounds = stage!.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    let front: (typeof nodes)[number] | undefined;
+    for (const node of nodes) {
+      if (node.point.classList.contains('is-filtered')) continue;
+      const radius = (node.kind === 'project' ? 22 : 17) * node.perspective;
+      if ((node.px - x) ** 2 + (node.py - y) ** 2 > radius ** 2) continue;
+      if (!front || node.depth > front.depth || (node.depth === front.depth && node.id.localeCompare(front.id) > 0)) front = node;
+    }
+    return front?.id ?? '';
   }
   let drag: { pointer: number; startX: number; startY: number; yaw: number; pitch: number; id: string; moved: boolean } | undefined;
   stage.addEventListener('pointerdown', event => {
@@ -228,7 +252,10 @@ export function mountSkills(root: HTMLElement) {
     render();
   });
   stage.addEventListener('pointerup', event => {
-    if (drag?.pointer === event.pointerId && !drag.moved && drag.id) select(drag.id);
+    if (drag?.pointer === event.pointerId && !drag.moved && drag.id) {
+      hovered = '';
+      select(drag.id);
+    }
   });
   stage.addEventListener('lostpointercapture', () => {
     drag = undefined;

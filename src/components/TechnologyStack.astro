@@ -19,9 +19,9 @@ const iconByName: Record<string, { path: string }> = {
 };
 const categories = [
   { name: 'Lenguajes', members: ['Dart', 'Java', 'JavaScript', 'TypeScript', 'Python', 'C++'] },
-  { name: 'Web y frameworks', members: ['Flutter', 'Spring Boot', 'NestJS', 'Thymeleaf', 'Phaser', 'Jakarta Servlet', 'JSP', 'HTML', 'CSS'] },
+  { name: 'Web y frameworks', members: ['Next.js', 'React', 'Flutter', 'Spring Boot', 'NestJS', 'Thymeleaf', 'Phaser', 'Jakarta Servlet', 'JSP', 'HTML', 'CSS'] },
   { name: 'Datos y aprendizaje automático', members: ['PostgreSQL', 'H2', 'SQLite', 'Hibernate', 'TypeORM', 'PyTorch', 'scikit-learn'] },
-  { name: 'Herramientas', members: ['Vite', 'Docker', 'Git', 'PowerShell'] },
+  { name: 'Herramientas', members: ['Vite', 'Docker', 'Git', 'PowerShell', 'Cloudflare Workers'] },
 ];
 const detected = new Set(detectedTechnologies.map(name => name === 'Dockerfile' ? 'Docker' : name));
 const techGroups = categories.map(category => ({ label: category.name, names: category.members.filter(name => detected.has(name)) }));
@@ -30,7 +30,7 @@ const other = [...detected].filter(name => !categorized.has(name));
 if (other.length) techGroups.push({ label: 'Otras', names: other });
 const groups = [...techGroups.map((group, index) => ({ ...group, key: `group-${index}` })), { label: 'Confirmadas por mí', names: confirmedTechnologies.filter(name => !detected.has(name)), key: 'confirmed' }].filter(group => group.names.length);
 const projects = [...new Map([...featuredProjects, ...allProjects].map(project => [project.key, project])).values()].filter(project => project.technologies.length);
-const featuredNames = ['MiDia', 'Pomora', 'Huertos Medicinales Comunitarios', 'Último turno', 'EPN Event Manager', 'VAE_Auditor'];
+const featuredNames = ['MiDia', 'Pomora', 'Huertos Medicinales Comunitarios', 'Suite Atacames', 'Último turno', 'EPN Event Manager', 'VAE_Auditor'];
 const graphProjects = featuredNames.flatMap(name => projects.find(project => project.name === name) ?? []);
 const normalize = (name: string) => name === 'Dockerfile' ? 'Docker' : name;
 const graph = [
@@ -42,7 +42,10 @@ const graph = [
   }))),
   ...graphProjects.map(project => ({
     id: `project:${project.key}`, label: project.name, kind: 'project', subtitle: 'Proyecto',
-    links: [{ label: project.repositoryUrl ? 'Ver repositorio' : 'Ver en proyectos', href: project.repositoryUrl ?? '#proyectos' }],
+    links: [
+      ...(project.deployment ? [{ label: project.deploymentLabel ?? 'Ver sitio', href: project.deployment }] : []),
+      { label: project.repositoryUrl ? 'Ver repositorio' : 'Ver en proyectos', href: project.repositoryUrl ?? '#proyectos' },
+    ],
     skills: project.technologies.map(tech => `skill:${normalize(tech)}`),
   })),
 ];

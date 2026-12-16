@@ -10,6 +10,7 @@ const monogram = project.name.split(/[\s_-]+/).filter(Boolean).slice(0, 2).map(w
 const assetUrl = (path: string) => `${base}/${path.replace(/^\//, '')}`;
 const images = project.image ? [project.image, ...(project.image.secondary ? [project.image.secondary] : [])] : [];
 const phoneGallery = featured && images.length > 1;
+const contributions = project.contributions ?? (project.participation ? [project.participation] : []);
 const deploymentLabel = project.deploymentLabel ?? 'Abrir aplicación';
 ---
 <article class:list={['project-item', { featured }]} data-project-gallery={project.name}>
@@ -36,10 +37,19 @@ const deploymentLabel = project.deploymentLabel ?? 'Abrir aplicación';
     <h3>{project.name}</h3>
     {project.description && <p>{project.description}</p>}
     {project.technologies.length > 0 && <ul class="tags">{project.technologies.map(tech => <li>{tech}</li>)}</ul>}
-    {project.participation && <p class="project-participation"><strong>Mi aporte</strong> <a href={project.participation.url}>{project.participation.label}</a></p>}
+    {contributions.length === 1 && <p class="project-participation"><strong>Mi aporte</strong> <a href={contributions[0].url}>{contributions[0].label}</a></p>}
+    {contributions.length > 1 && <div class="project-participation">
+      <strong>Mis aportes</strong>
+      <ul>{contributions.map(contribution => <li><a href={contribution.url}>{contribution.label}</a></li>)}</ul>
+    </div>}
     {(project.repositoryUrl || project.deployment) && <div class="project-links">
       {project.repositoryUrl && <a class="text-link" href={project.repositoryUrl} aria-label={`Repositorio de ${project.name}`}><BrandIcon name="github" /> Repositorio</a>}
       {project.deployment && <a class="text-link" href={project.deployment} aria-label={`${deploymentLabel} de ${project.name}`}>{deploymentLabel} <ArrowUpRight size={15} aria-hidden="true" /></a>}
     </div>}
   </div>
 </article>
+
+<style>
+  .project-participation ul { margin: .32rem 0 0; padding-inline-start: 1.15rem; }
+  .project-participation li + li { margin-top: .25rem; }
+</style>

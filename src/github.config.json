@@ -44,7 +44,18 @@
       "type": "academic",
       "description": "Aplicación web de estudio con temporizador Pomodoro, historial y sesiones compartidas.",
       "technologies": ["Java", "Jakarta Servlet", "JSP", "Hibernate", "H2"],
-      "participation": { "label": "Admisión a salas de estudio y verificación del flujo web", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/pull/41" },
+      "contributions": [
+        { "label": "Emparejamiento para estudiar en grupo y acceso con cuentas", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/commit/2b9858519c345978dd5d3dc40a0e12593ccdf25d" },
+        { "label": "Chat WebSocket del estudio por emparejamiento", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/commit/cec36656a53c3fd25882b019d4e0c727738661a2" },
+        { "label": "Preferencias persistentes y transiciones automáticas del temporizador", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/commit/832aed5cf3ad54470e4252ae949eebef44fa920a" },
+        { "label": "Creación de salas privadas y acceso por código", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/pull/34" },
+        { "label": "Admisión con control de cupo simultáneo y reglas compartidas entre web y servidor", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/pull/41" },
+        { "label": "Rachas individuales y compartidas con calendario", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/commit/b81b48b60ffadaecb6671565656c973203821fca" },
+        { "label": "Avisos visuales y sonoros para los bloques Pomodoro", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/commit/a5ee7488919d36a576b76948a5a782fed5aa403b" },
+        { "label": "Validación del chat y pruebas parametrizadas", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/pull/31" },
+        { "label": "Pruebas de concurrencia al admitir solicitudes", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/pull/38" },
+        { "label": "Servicio para los avisos de cierre de sala", "url": "https://github.com/MayerliChavez/GR06_1BT3_622_26B/commit/8a6ce8e5723f5745fc08c36d67a4432a8ccd47c5" }
+      ],
       "logo": { "path": "proyectos/pomora-logo.webp", "alt": "Logo original de Pomora" },
       "image": {
         "path": "proyectos/pomora-inicio.webp", "alt": "Vista principal del Pomodoro individual de Pomora", "label": "Inicio",
@@ -65,7 +76,11 @@
       "type": "academic",
       "description": "Aplicación educativa para gestionar huertos medicinales comunitarios, registrar evidencias y dar seguimiento al progreso.",
       "technologies": ["Java", "Spring Boot", "Thymeleaf", "PostgreSQL"],
-      "participation": { "label": "Mejoras al inicio, mapa y fichas públicas de comunidades", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/8" },
+      "contributions": [
+        { "label": "Portada, mapa interactivo con filtros y fichas públicas de comunidades", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/8" },
+        { "label": "Refactorización por capas y pruebas de arquitectura e integración", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/18" },
+        { "label": "Foro V2: respuestas, búsqueda, reportes y moderación (PR abierto)", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/26" }
+      ],
       "logo": { "path": "proyectos/allpana-logo.webp", "alt": "Emblema original de Allpana" },
       "image": {
         "path": "proyectos/allpana-inicio.webp", "alt": "Portada pública de Huertos Medicinales Comunitarios", "label": "Portada",

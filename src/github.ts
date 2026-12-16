@@ -10,6 +10,7 @@ type ProjectOptions = {
   type?: ProjectType;
   technologies?: string[];
   participation?: Evidence;
+  contributions?: Evidence[];
   image?: ProjectImage & { secondary?: ProjectImage };
   logo?: { path: string; alt: string };
   repositoryUrl?: string;
