@@ -1,26 +1,32 @@
 ---
-import { ArrowUpRight, GraduationCap, Orbit, Sparkles, Smartphone } from '@lucide/astro';
+import { Download, FileText, Orbit, ScrollText } from '@lucide/astro';
 
-const stops = [
-  { label: 'MiDia', detail: 'Lo que construyo', href: '#proyectos', icon: Smartphone },
-  { label: 'Formación', detail: 'Lo que aprendo', href: '#formacion', icon: GraduationCap },
-  { label: 'Fuera del código', detail: 'Lo que disfruto', href: '#intereses', icon: Sparkles },
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const formats = [
+  { label: 'Formato tradicional', filename: 'Ariel-Baldeon-CV-Tradicional.pdf', icon: FileText },
+  { label: 'Formato Harvard', filename: 'Ariel-Baldeon-CV-Harvard.pdf', icon: ScrollText },
 ];
 ---
-<section class="card orbit-map" aria-labelledby="orbit-title">
+<section class="card orbit-map" id="curriculum" aria-labelledby="orbit-title">
   <div class="orbit-map-visual" aria-hidden="true">
     <span class="map-ring"></span><span class="map-ring"></span><span class="map-ring"></span>
     <span class="map-light"></span><span class="map-light"></span><span class="map-light"></span>
     <span class="map-core">✦</span>
   </div>
-  <h2 class="card-heading" id="orbit-title"><span class="heading-icon"><Orbit size={19} aria-hidden="true" /></span>Mi órbita</h2>
+  <h2 class="card-heading" id="orbit-title"><span class="heading-icon"><Orbit size={19} aria-hidden="true" /></span>Mi órbita (currículum)</h2>
   <ul class="orbit-stops">
-    {stops.map(({ label, detail, href, icon: Icon }) => (
-      <li><a href={href}>
+    {formats.map(({ label, filename, icon: Icon }) => (
+      <li><a href={`${base}/perfil/${filename}`} download={filename}>
         <Icon class="stop-icon" size={18} aria-hidden="true" />
-        <span><strong>{label}</strong><small>{detail}</small></span>
-        <ArrowUpRight class="stop-arrow" size={15} aria-hidden="true" />
+        <span><strong>{label}</strong><small>Descargar PDF</small></span>
+        <Download class="stop-download" size={16} aria-hidden="true" />
       </a></li>
     ))}
   </ul>
 </section>
+
+<style>
+  .orbit-stops li { min-width: min(100%, 210px); }
+  .stop-download { color: var(--muted); }
+  .orbit-stops a:is(:hover, :focus-visible) .stop-download { color: var(--accent); }
+</style>
