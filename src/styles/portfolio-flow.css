@@ -139,6 +139,7 @@
 .hero-portrait img, .about-portrait img { display: block; width: 100%; height: auto; }
 .portrait-orbit {
   --portrait-orbit-tilt: -62deg;
+  --orbit-guide-angle: 8deg;
   --portrait-orbit-radius: 78%;
   --portrait-orbit-rise: 30%;
   --portrait-orbit-period: 6s;
@@ -155,17 +156,28 @@
   border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   border-radius: 50%;
 }
-.orbit-guide-one { rotate: -38deg; }
-.orbit-guide-two { rotate: 67deg; }
-.orbit-track, .portrait-orbit::after {
-  rotate: var(--portrait-orbit-tilt);
+.orbit-guide-one { rotate: var(--orbit-guide-angle); }
+.orbit-guide-two { rotate: calc(var(--orbit-guide-angle) + 90deg); }
+.orbit-track, .portrait-orbit::after, .orbit-companion {
+  --orbit-ring-angle: var(--portrait-orbit-tilt);
+  --orbit-ring-opacity: 1;
+  rotate: var(--orbit-ring-angle);
+  opacity: var(--orbit-ring-opacity);
 }
 .orbit-track {
   border-color: color-mix(in srgb, var(--accent) 70%, transparent);
 }
 .orbit-companion {
-  rotate: calc(var(--portrait-orbit-tilt) + 82deg);
-  opacity: .52;
+  --orbit-ring-angle: calc(2 * var(--orbit-guide-angle) - var(--portrait-orbit-tilt));
+  --orbit-ring-opacity: .52;
+}
+@supports (opacity: abs(sin(0deg))) {
+  /* Fade the moving arcs briefly as they cross either of the perpendicular guides. */
+  .orbit-track, .portrait-orbit::after, .orbit-companion {
+    --orbit-guide-distance: calc(var(--orbit-ring-angle) - var(--orbit-guide-angle));
+    --orbit-guide-gap: min(abs(sin(var(--orbit-guide-distance))), abs(cos(var(--orbit-guide-distance))));
+    opacity: calc(var(--orbit-ring-opacity) * clamp(0, (var(--orbit-guide-gap) - .2) * 8, 1));
+  }
 }
 .orbit-back {
   mask-image: linear-gradient(#000 43%, transparent 60%);
