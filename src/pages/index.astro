@@ -148,7 +148,9 @@ if (profile.spotifyPlaylistUrl) {
           <div class="portrait-orbit" aria-hidden="true">
             <span class="portrait-orbit-ring orbit-guide-one"></span>
             <span class="portrait-orbit-ring orbit-guide-two"></span>
-            <span class="portrait-orbit-ring orbit-track"></span>
+            <span class="portrait-orbit-ring orbit-track orbit-back"></span>
+            <span class="portrait-orbit-ring orbit-companion orbit-back"></span>
+            <span class="portrait-orbit-ring orbit-companion orbit-front"></span>
             {Array.from({ length: 7 }, (_, index) => (
               <span class="orbit-ember" style={`--lag:${(index + 1) * .045}s;--ember-size:${5 - index * .52}px;--light:${.46 - index * .054}`}></span>
             ))}

@@ -139,8 +139,8 @@
 .hero-portrait img, .about-portrait img { display: block; width: 100%; height: auto; }
 .portrait-orbit {
   --portrait-orbit-tilt: -62deg;
-  --portrait-orbit-radius: 71%;
-  --portrait-orbit-rise: 27%;
+  --portrait-orbit-radius: 78%;
+  --portrait-orbit-rise: 30%;
   --portrait-orbit-period: 6s;
   --portrait-orbit-delay: -1s;
   position: absolute;
@@ -162,14 +162,22 @@
 }
 .orbit-track {
   border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.orbit-companion {
+  rotate: calc(var(--portrait-orbit-tilt) + 82deg);
+  opacity: .52;
+}
+.orbit-back {
   mask-image: linear-gradient(#000 43%, transparent 60%);
 }
-/* The lower half shares the foreground layer with the near pass of the star. */
-.portrait-orbit::after {
+/* The near halves sit above the portrait, below the star. */
+.orbit-front, .portrait-orbit::after {
   z-index: 2;
   border-color: color-mix(in srgb, var(--accent) 45%, #f4dcb5);
-  box-shadow: 0 0 4px #bb8d5755;
   mask-image: linear-gradient(transparent 50%, #000 61%);
+}
+.portrait-orbit::after {
+  box-shadow: 0 0 4px #bb8d5755;
   content: "";
 }
 .portrait-orbit :is(.orbit-star, .orbit-ember) {
@@ -259,8 +267,8 @@
   .hero-galaxy { top: 9%; left: 57%; }
   .hero-black-hole { top: 85%; left: 69%; }
   .hero-satellite { top: 10%; right: 9%; }
-  .hero-portrait { right: max(22px, 6vw); top: 38%; width: clamp(76px, 27vw, 154px); }
-  .portrait-orbit { --portrait-orbit-radius: 69%; }
+  .hero-portrait { right: max(39px, 10.5vw); top: 38%; width: clamp(76px, 27vw, 154px); }
+  .portrait-orbit { --portrait-orbit-radius: 75%; }
   .hero-portrait img { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent); }
   .portfolio-flow .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-flow .about { grid-template-columns: 1fr; }
