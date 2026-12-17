@@ -224,6 +224,10 @@
     .portrait-orbit {
       animation: portrait-orbit-tilt calc(3 * var(--portrait-orbit-period)) ease-in-out var(--portrait-orbit-delay) infinite;
     }
+    .orbit-companion {
+      /* The longer cycle and offset keep its turns between the main orbit's turns. */
+      animation: portrait-orbit-tilt 24s ease-in-out -1.5s infinite;
+    }
     .portrait-orbit :is(.orbit-star, .orbit-ember) {
       display: block;
       animation:
