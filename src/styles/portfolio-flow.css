@@ -149,7 +149,7 @@
   aspect-ratio: 1;
   pointer-events: none;
 }
-.portrait-orbit-ring {
+.portrait-orbit-ring, .portrait-orbit::after {
   position: absolute;
   inset: calc(50% - var(--portrait-orbit-rise)) calc(50% - var(--portrait-orbit-radius));
   border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
@@ -157,9 +157,20 @@
 }
 .orbit-guide-one { rotate: -38deg; }
 .orbit-guide-two { rotate: 67deg; }
-.orbit-track {
+.orbit-track, .portrait-orbit::after {
   rotate: var(--portrait-orbit-tilt);
+}
+.orbit-track {
   border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  mask-image: linear-gradient(#000 43%, transparent 60%);
+}
+/* The lower half shares the foreground layer with the near pass of the star. */
+.portrait-orbit::after {
+  z-index: 2;
+  border-color: color-mix(in srgb, var(--accent) 45%, #f4dcb5);
+  box-shadow: 0 0 4px #bb8d5755;
+  mask-image: linear-gradient(transparent 50%, #000 61%);
+  content: "";
 }
 .portrait-orbit :is(.orbit-star, .orbit-ember) {
   --orbit-x: calc(var(--portrait-orbit-radius) * cos(var(--portrait-orbit-angle)));
