@@ -79,7 +79,10 @@
       "contributions": [
         { "label": "Portada, mapa interactivo con filtros y fichas públicas de comunidades", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/8" },
         { "label": "Refactorización por capas y pruebas de arquitectura e integración", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/18" },
-        { "label": "Foro V2: respuestas, búsqueda, reportes y moderación (PR abierto)", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/26" }
+        { "label": "Foro V2: respuestas, búsqueda en español, reportes y moderación (integrado en Develop)", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/pull/26" },
+        { "label": "Correcciones de QA V2: validación de formularios y registro único de bonos e insignias ante aprobaciones simultáneas", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/commit/32b1f99a315baca1c0c54e569d465ad7b6abc28e" },
+        { "label": "Matriz de calidad ISO/IEC 25010 y cierre de QA: 323 pruebas Maven y 18 casos de navegador aprobados en local", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/blob/Develop/docs/matriz-iso-25010-v2.md" },
+        { "label": "Configuración de Gemini Flash-Lite para el foro y documentación de su arranque", "url": "https://github.com/TheJhonatan144/huertosMedicinalesComunitarios/blob/Develop/docs/foro-ia-v2.md" }
       ],
       "logo": { "path": "proyectos/allpana-logo.webp", "alt": "Emblema original de Allpana" },
       "image": {
