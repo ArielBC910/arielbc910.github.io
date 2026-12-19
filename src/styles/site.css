@@ -536,3 +536,5 @@ body, .site-header, .card { transition: background-color 250ms var(--ease), bord
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .interest-tags li:hover { translate: 0; }
 }
+
+@media (min-width: 1280px) { body::after { content: ""; position: absolute; top: 300px; right: calc((100vw - var(--frame)) / 4); transform: translateX(50%); width: clamp(48px, calc((100vw - var(--frame)) / 2 - 32px), 120px); aspect-ratio: 1; background-color: #d6c3a1; opacity: .75; -webkit-mask: url("/sinsajo.png") center / contain no-repeat; mask: url("/sinsajo.png") center / contain no-repeat; pointer-events: none; } }
