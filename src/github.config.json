@@ -1,7 +1,7 @@
 {
   "username": "ArielBC910",
   "excluded": ["ArielBC910/Lab_Git_GitHub24A", "richardriverag/Lab_Git_GitHub24A"],
-  "featured": ["ArielBC910/MiDia", "MayerliChavez/GR06_1BT3_622_26B", "ArielBC910/proyecto_BDD_Arcam", "TheJhonatan144/huertosMedicinalesComunitarios", "ArielBC910/ultimo-turno-proyecto1b", "ArielBC910/suite-atacames", "ArielBC910/arielbc910.github.io"],
+  "featured": ["ArielBC910/MiDia", "MayerliChavez/GR06_1BT3_622_26B", "ArielBC910/pomora-planning-poker", "ArielBC910/proyecto_BDD_Arcam", "TheJhonatan144/huertosMedicinalesComunitarios", "ArielBC910/ultimo-turno-proyecto1b", "ArielBC910/suite-atacames", "ArielBC910/arielbc910.github.io"],
   "collaborations": [
     "MayerliChavez/GR06_1BT3_622_26B",
     "TheJhonatan144/huertosMedicinalesComunitarios",
@@ -9,6 +9,22 @@
     "prem-avalox/VAE_Auditor"
   ],
   "projects": {
+    "ArielBC910/pomora-planning-poker": {
+      "name": "Pomora Planning Poker",
+      "type": "personal",
+      "description": "Aplicación web para estimar historias de usuario en equipo: cartas privadas, revelación simultánea, facilitador y rondas sincronizadas. Funciona en red local y por Radmin VPN, con la identidad visual de Pomora.",
+      "technologies": [
+        "Node.js",
+        "JavaScript",
+        "Server-Sent Events",
+        "CSS"
+      ],
+      "repositoryUrl": "https://github.com/ArielBC910/pomora-planning-poker",
+      "logo": {
+        "path": "proyectos/pomora-logo.webp",
+        "alt": "Logo de Pomora"
+      }
+    },
     "ArielBC910/arielbc910.github.io": {
       "name": "Portafolio personal",
       "type": "personal",
