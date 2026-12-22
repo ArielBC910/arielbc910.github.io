@@ -12,17 +12,20 @@
     "ArielBC910/pomora-planning-poker": {
       "name": "Pomora Planning Poker",
       "type": "personal",
-      "description": "Aplicación web para estimar historias de usuario en equipo: cartas privadas, revelación simultánea, facilitador y rondas sincronizadas. Funciona en red local y por Radmin VPN, con la identidad visual de Pomora.",
+      "description": "Aplicación web para estimar historias de usuario en equipo desde cualquier lugar: salas por enlace, votos privados, revelación de cartas, facilitador y rondas sincronizadas.",
       "technologies": [
-        "Node.js",
         "JavaScript",
-        "Server-Sent Events",
+        "Cloudflare Workers",
+        "Cloudflare D1",
         "CSS"
       ],
       "repositoryUrl": "https://github.com/ArielBC910/pomora-planning-poker",
-      "logo": {
-        "path": "proyectos/pomora-logo.webp",
-        "alt": "Logo de Pomora"
+      "deployment": "https://pomora-planning-poker-ariel.eldestructor910.chatgpt.site",
+      "deploymentLabel": "Abrir aplicación",
+      "image": {
+        "path": "proyectos/pomora-planning-poker.webp",
+        "alt": "Ilustración de Pomora Planning Poker con su mascota, cartas de estimación y una mesa lavanda",
+        "label": "Portada ilustrada"
       }
     },
     "ArielBC910/arielbc910.github.io": {
