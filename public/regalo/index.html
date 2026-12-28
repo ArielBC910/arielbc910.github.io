@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#422a76">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'">
+  <title>Para la presidenta :)</title>
+  <meta name="description" content="Hay un regalo escondido entre los cerezos.">
+  <link rel="icon" href="corazon.svg">
+  <link rel="preload" href="jersey.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="valle.js"></script>
+  <script defer src="regalo.js"></script>
+</head>
+<body>
+  <div id="land" aria-hidden="true"></div>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <nav aria-label="Efectos">
+    <button id="motion" class="square" aria-label="Pausar animaciones" title="Pausar animaciones">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/><path class="play" d="M3 1h2v1h2v2h3v2h3v4h-3v2H7v2H5v1H3z"/></svg>
+    </button>
+    <button id="sound" class="square" aria-label="Silenciar efectos" title="Silenciar efectos">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 5h3V4h2V2h2V1h1v14H7v-1H5v-2H3v-1H0z"/><path class="loud" d="M10 5h2v6h-2zm2-3h2v2h-2zm2 2h2v8h-2zm-2 8h2v2h-2z"/><path class="mute" d="M10 5h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/></svg>
+    </button>
+  </nav>
+  <main>
+    <section id="welcome">
+      <div class="lives" aria-hidden="true">
+        <img src="corazon.svg" alt=""><img src="corazon.svg" alt=""><img src="corazon.svg" alt="">
+      </div>
+      <h1 tabindex="-1">Para la <span>presidenta :)</span></h1>
+      <button id="open" aria-label="Abrir cofre">
+        <span class="treasure">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+          <span class="chest">
+            <img class="base" src="base.svg" alt="">
+            <img class="lid" src="tapa.svg" alt="">
+          </span>
+        </span>
+        <span class="action">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="#511f40" d="M10 0h8v2h2v8h-2v2h-7v2H9v3H6v3H0v-6h2v-2h2v-2h2V8h2V2h2z"/>
+            <path fill="#ffc444" d="M10 2h8v8h-8v2H8v3H5v3H2v-3h2v-2h2v-2h2V9h2z"/>
+            <path fill="#fff6b0" d="M10 2h8v2h-6v4h-2zM2 15h2v2H2zM4 13h2v2H4zm2-2h2v2H6zm2-2h2v2H8z"/>
+            <path fill="#672842" d="M13 4h3v3h-3z"/>
+          </svg>
+          Abrir cofre
+        </span>
+      </button>
+    </section>
+    <section id="gift" class="panel" hidden>
+      <img class="heart" src="corazon.svg" alt="">
+      <h2 tabindex="-1">¡Minecraft para ti!</h2>
+      <p>Presidenta, gracias por tu amistad y por tantas risas. ¿Hacemos una casita entre los cerezos? Tú eliges el lugar y yo pongo los bloques.</p>
+      <div id="delivery" hidden>
+        <p class="label">Tu código de regalo</p>
+        <code id="code" tabindex="0"></code>
+        <button class="action" id="copy">Copiar código</button>
+        <a class="link" href="https://www.minecraft.net/es-es/redeem" target="_blank" rel="noopener noreferrer">Canjear en Minecraft ↗</a>
+      </div>
+      <div id="demo" hidden>
+        <p class="note">Vista previa sin código de regalo</p>
+        <a class="action" href="#preparar">Preparar regalo</a>
+      </div>
+      <button class="link" id="again">Volver a abrir el cofre</button>
+    </section>
+    <section id="make" class="panel" hidden>
+      <img class="heart" src="corazon.svg" alt="">
+      <h2 tabindex="-1">Prepara el regalo</h2>
+      <form autocomplete="off">
+        <label for="key">Pega tu código de Minecraft</label>
+        <input id="key" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="100" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX">
+        <p>El código se queda en el enlace y no se publica en GitHub. Quien tenga el enlace podrá verlo y usarlo. Envíalo solo por privado.</p>
+        <button class="action">Crear enlace</button>
+      </form>
+      <div id="ready" hidden>
+        <label for="url">Enlace para la presidenta</label>
+        <input id="url" readonly spellcheck="false">
+        <button class="action" id="share">Copiar enlace</button>
+        <p>Guarda el enlace antes de salir. Esta página no guarda una copia.</p>
+        <button class="link" id="edit">Cambiar código</button>
+      </div>
+      <a class="link" href="./">Ver la sorpresa sin código</a>
+    </section>
+    <section id="invalid" class="panel" hidden>
+      <h2 tabindex="-1">El enlace está incompleto</h2>
+      <p>Pide que te envíen de nuevo el enlace completo del regalo.</p>
+      <a href="./" class="link">Ver la sorpresa sin código</a>
+    </section>
+  </main>
+  <div id="status" role="status"></div>
+  <noscript>Activa JavaScript para abrir el regalo.</noscript>
+</body>
+</html>
